@@ -1,70 +1,56 @@
-# Getting Started with Create React App
+# 🏛️ Interactive AR-Powered Virtual Heritage Tour of Patan Durbar Square
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+> A browser-based, interactive 360° virtual tour of Patan Durbar Square (UNESCO World Heritage Site), combining immersive panoramic images with AR features like hotspots, narration, and progress tracking.
 
-## Available Scripts
+-
 
-In the project directory, you can run:
+## 📌 Project Overview
 
-### `npm start`
+This project simulates a guided tour experience of Patan Durbar Square using web-based AR and 360° imaging technologies. Users can explore monuments, read or listen to historical facts, navigate between scenes, and track their progress — all from a browser.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+<!-- Future plan: apps -->
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## 🌟 Key Features
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **360° Panoramic Views** – Immersive virtual sphere using high-resolution equirectangular images.
+- **Hotspot Mapping** – Clickable points show info and trigger voice narration.
+- **Text ↔ Voice Narration** – Toggle between text popups or auto speech using Web Speech API.
+- **Scene Navigation** – Arrows/menu to move through different scenes of Patan.
+- **Progress Tracking** – Visited spots tracked; optional badge/fact unlocks.
+<!-- - **Chatbot Tour Guide (Planned)** – Ask questions and get local AI-based answers. -->
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 🧰 Technologies Used
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+| Feature | Technology |
+|--------|-------------|
+| AR & 360° Scene Rendering | [A-Frame (WebVR)](https://aframe.io) |
+| Interactivity & Logic | JavaScript |
+| Speech Narration | Web Speech API |
+| UI Styling | HTML & CSS |
+| State & Data | JSON / `localStorage` |
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
+## 🧭 User Flow
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+1. Open the tour in a web browser (desktop or mobile).
+2. Look around the 360° environment using mouse or mobile sensors.
+3. Click on **hotspots** to see details about temples and monuments.
+4. Choose between **text or voice** mode.
+5. Navigate to other scenes using arrows or menu.
+6. Track your exploration progress.
+7. Get badges or get a tour summary at the end.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## 🛠️ How to Run Locally
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+1. Clone the repository:
+   ```bash
+   git clone ttps://github.com/pgs-software-club/AR-Virtual-Tour.git
+   cd AR-Virtual-Tour
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
