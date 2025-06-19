@@ -51,6 +51,6 @@ This project simulates a guided tour experience of Patan Durbar Square using web
 
 1. Clone the repository:
    ```bash
-   git clone ttps://github.com/pgs-software-club/AR-Virtual-Tour.git
+   git clone https://github.com/pgs-software-club/AR-Virtual-Tour.git
    cd AR-Virtual-Tour
 
