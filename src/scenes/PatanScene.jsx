@@ -44,6 +44,7 @@ function PatanScene({ onReturnHome }) {
       style={{ width: "100%", height: "100%", position: "absolute" }}
     >
       <a-assets>
+        <img id="arrow-icon" src="/assets/patan/arbb.png" alt="Arrow Icon" />
         {patanImages.map(({ id, src, alt }) => (
           <img key={id} id={id} src={src} alt={alt} crossOrigin="anonymous" />
         ))}
@@ -54,26 +55,32 @@ function PatanScene({ onReturnHome }) {
       <a-entity camera look-controls wasd-controls position="0 1.6 0" />
       <a-cursor fuse="true" fuse-timeout="1000" color="white" />
 
-      {/* Next Button */}
+      {/* Next Arrow Icon */}
       {currentIndex < patanImages.length - 1 && (
         <a-entity position="2 2 -4">
-          <a-plane
+          <a-image
             id="next-hotspot"
+            src="#arrow-icon"
             class="clickable"
-            color="green"
-            height="0.8"
-            width="2.5"
-            opacity="0.9"
-          >
-            <a-text value="Next" align="center" color="black" position="0 0 0.01" />
-          </a-plane>
+            height="1"
+            width="1"
+            position="-1 -2 -2"
+            otation="0 0 0"
+          material="opacity: 0.7; transparent: true"
+          animation__mouseenter="property: scale; to: 2 2 2; dur: 300; startEvents: mouseenter"
+          animation__mouseleave="property: scale; to: 1 1 1; dur: 300; startEvents: mouseleave"
+          ></a-image>
         </a-entity>
       )}
+
+
+
+      
 
       {/* Undo Button */}
       {history.length > 0 && (
         <a-entity position="-2 2 -4">
-          <a-plane
+          {/* <a-plane
             id="undo-button"
             class="clickable"
             color="orange"
@@ -81,29 +88,54 @@ function PatanScene({ onReturnHome }) {
             width="2.5"
             opacity="0.9"
           >
-            <a-text value="Undo" align="center" color="black" position="0 0 0.01" />
-          </a-plane>
+            <a-text
+              value="Undo"
+              align="center"
+              color="black"
+              position="0 0 0.01"
+            />
+          </a-plane> */}
+          <a-image
+            id="undo-button"
+            src="#arrow-icon"
+            class="clickable"
+            height="1"
+            width="1"
+            position="-1 -2 -2"
+            otation="0 0 0"
+          material="opacity: 0.7; transparent: true"
+          animation__mouseenter="property: scale; to: 2 2 2; dur: 300; startEvents: mouseenter"
+          animation__mouseleave="property: scale; to: 1 1 1; dur: 300; startEvents: mouseleave"
+          ></a-image>
+
+
+
         </a-entity>
       )}
 
       {/* Home Button */}
-      <a-entity position="0 3 -4">
-        <a-plane
+      {/* <a-entity position="0 3 -4">
+        <a-plane>
           id="home-button"
           class="clickable"
           color="red"
           height="0.6"
           width="2.5"
           opacity="0.9"
-        >
-          <a-text value="🏠 Home" align="center" color="white" position="0 0 0.01" />
+        
+          <a-text
+            value="🏠 Home"
+            align="center"
+            color="white"
+            position="0 0 0.01"
+          />
         </a-plane>
-      </a-entity>
+      </a-entity> */}
 
       {/* Progress Tracker (Vertical Bar on Right Side) */}
-        <a-entity position="3 0 -4">
+      <a-entity position="3 0 -4">
         {patanImages.map((_, i) => (
-            <a-box
+          <a-box
             key={i}
             height="0.4"
             width="0.3"
@@ -111,10 +143,9 @@ function PatanScene({ onReturnHome }) {
             position={`0 ${i * 0.5} 0`}
             color={i <= currentIndex ? "lime" : "gray"}
             material="opacity: 0.8; transparent: true"
-            />
+          />
         ))}
-        </a-entity>
-
+      </a-entity>
     </a-scene>
   );
 }

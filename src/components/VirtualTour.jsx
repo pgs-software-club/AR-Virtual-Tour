@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import PatanScene from "../scenes/PatanScene";
+import SwoyambhuScene from "../scenes/SwoyambhuScene";
 
 const sceneComponents = [
 { name: "patan", component: PatanScene },
+{ name: "swoyambhu", component: SwoyambhuScene },
 // Add the rest: { name: "bhaktapur", component: BhaktapurScene }, etc.
 ];
 
