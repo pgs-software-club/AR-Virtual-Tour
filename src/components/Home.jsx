@@ -1,21 +1,16 @@
-// src/components/Home.jsx
 import React from "react";
 import { useNavigate } from "react-router-dom";
 
-function Home() {
+const HomePage = () => {
   const navigate = useNavigate();
 
-  const startGame = () => {
-    navigate("/play");
-  };
-
   return (
-    <div className="home-container">
-      <h1>🗺️ GeoVR Nepal</h1>
-      <p>Guess where the heritage site is located!</p>
-      <button onClick={startGame}>Start Game</button>
+    <div className="homepage">
+      <h1>🗺️ Guess the Heritage Site</h1>
+      <p>Explore 360° views and guess the heritage site on the map.</p>
+      <button onClick={() => navigate("/tour")}>Start Game</button>
     </div>
   );
-}
+};
 
-export default Home;
+export default HomePage;
