@@ -8,22 +8,22 @@ const patanImages = [
 ];
 
 // Haversine Formula
-function calculateDistance(p1, p2) {
-  const toRad = (deg) => deg * (Math.PI / 180);
-  const R = 6371; // Earth's radius in km
-  const dLat = toRad(p2.lat - p1.lat);
-  const dLon = toRad(p2.lng - p1.lng);
-  const lat1 = toRad(p1.lat);
-  const lat2 = toRad(p2.lat);
+// function calculateDistance(p1, p2) {
+//   const toRad = (deg) => deg * (Math.PI / 180);
+//   const R = 6371; // Earth's radius in km
+//   const dLat = toRad(p2.lat - p1.lat);
+//   const dLon = toRad(p2.lng - p1.lng);
+//   const lat1 = toRad(p1.lat);
+//   const lat2 = toRad(p2.lat);
 
-  const a =
-    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos(lat1) * Math.cos(lat2) *
-    Math.sin(dLon / 2) * Math.sin(dLon / 2);
+//   const a =
+//     Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+//     Math.cos(lat1) * Math.cos(lat2) *
+//     Math.sin(dLon / 2) * Math.sin(dLon / 2);
 
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  return R * c;
-}
+//   const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+//   return R * c;
+// }
 
 function PatanScene({ onReturnHome, onUserGuess }) {
   const [currentIndex, setCurrentIndex] = useState(0);
