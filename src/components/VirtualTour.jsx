@@ -34,9 +34,12 @@ function VirtualTour() {
   const sceneName = sceneComponents[selectedSceneIndex].name;
 
   const sceneCoordinates = {
-    patan: { lat: 27.6734, lng: 85.3248 },
-    // future: bhaktapur: { lat: ..., lng: ... }
+  patan: { lat: 27.6734, lng: 85.3248 },
+  bhaktapur: { lat: 27.6710, lng: 85.4298 },
+  boudha: { lat: 27.7215, lng: 85.3616 },
+  swoyambhu: { lat: 27.7149, lng: 85.2906 },
   };
+
 
   return (
     <>

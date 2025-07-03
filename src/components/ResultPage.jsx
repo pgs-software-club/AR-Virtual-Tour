@@ -48,7 +48,7 @@ function ResultPage() {
       <h2> Your Score: {score} / 1000</h2>
 
       {/* Map with Line */}
-      <div style={{ width: "50%", height: "300px", margin: "2rem auto" }}>
+      <div style={{ width: "50%", height: "250px", margin: "2rem auto" }}>
         <MapContainer
           center={[actual.lat, actual.lng]}
           zoom={7}
@@ -79,7 +79,7 @@ function ResultPage() {
         </MapContainer>
       </div>
 
-      <div style={{ marginTop: "1rem" }}>
+      <div>
         <button onClick={() => navigate("/")}>Home</button>{" "}
         <button onClick={() => navigate("/tour")}> Play Again</button>
       </div>

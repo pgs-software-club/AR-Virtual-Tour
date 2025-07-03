@@ -102,42 +102,40 @@ function PatanScene({ onReturnHome, onUserGuess }) {
       <a-entity camera look-controls wasd-controls position="0 1.6 0" />
       <a-cursor fuse="true" fuse-timeout="1000" color="white" />
 
-      {/* Next Button */}
-      {currentIndex < patanImages.length - 1 && (
-        <a-entity position="2 2 -4">
-          <a-plane
+      {/* Next Arrow */}
+      {currentImage.nextPosition && (
+        <a-entity position={currentImage.nextPosition}>
+          <a-image
             id="next-hotspot"
+            src="#arrow-icon"
             class="clickable"
-            color="green"
-            height="0.8"
-            width="2.5"
-            opacity="0.9"
-          >
-            <a-text value="Next" align="center" color="black" position="0 0 0.01" />
-          </a-plane>
+            height="1"
+            width="1"
+            rotation={currentImage.nextRotation}
+            material="opacity: 0.7; transparent: true"
+            animation__mouseenter="property: scale; to: 2 2 2; dur: 300; startEvents: mouseenter"
+            animation__mouseleave="property: scale; to: 1 1 1; dur: 300; startEvents: mouseleave"
+          />
         </a-entity>
       )}
 
-      {/* Undo Button */}
-      {history.length > 0 && (
-        <a-entity position="-2 2 -4">
-          <a-plane
+      {/* Undo Arrow */}
+      {currentImage.undoPosition && history.length > 0 && (
+        <a-entity position={currentImage.undoPosition}>
+          <a-image
             id="undo-button"
+            src="#arrow-icon"
             class="clickable"
-            color="orange"
-            height="0.8"
-            width="2.5"
-            opacity="0.9"
-          >
-            <a-text value="Undo" align="center" color="black" position="0 0 0.01" />
-          </a-plane>
+            height="1"
+            width="1"
+            rotation={currentImage.undoRotation}
+            material="opacity: 0.7; transparent: true"
+            animation__mouseenter="property: scale; to: 2 2 2; dur: 300; startEvents: mouseenter"
+            animation__mouseleave="property: scale; to: 1 1 1; dur: 300; startEvents: mouseleave"
+          />
         </a-entity>
       )}
-      <a-entity position="0 3 -4">
-        <a-plane id="home-button" color="red" height="0.6" width="2.5" opacity="0.9">
-          <a-text value="🏠 Home" align="center" color="white" position="0 0 0.01" />
-        </a-plane>
-      </a-entity>
+
 
       {/* Progress Bar */}
       <a-entity position="3 0 -4">
