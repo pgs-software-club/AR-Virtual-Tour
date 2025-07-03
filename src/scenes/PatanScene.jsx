@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import MapGuess from "../components/MapGuess";
 
 const patanImages = [
   {
@@ -32,7 +33,25 @@ const patanImages = [
   }
 ];
 
-function PatanScene({ onReturnHome }) {
+// Haversine Formula
+// function calculateDistance(p1, p2) {
+//   const toRad = (deg) => deg * (Math.PI / 180);
+//   const R = 6371; // Earth's radius in km
+//   const dLat = toRad(p2.lat - p1.lat);
+//   const dLon = toRad(p2.lng - p1.lng);
+//   const lat1 = toRad(p1.lat);
+//   const lat2 = toRad(p2.lat);
+
+//   const a =
+//     Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+//     Math.cos(lat1) * Math.cos(lat2) *
+//     Math.sin(dLon / 2) * Math.sin(dLon / 2);
+
+//   const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+//   return R * c;
+// }
+
+function PatanScene({ onReturnHome, onUserGuess }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [history, setHistory] = useState([]);
 
@@ -78,49 +97,51 @@ function PatanScene({ onReturnHome }) {
         ))}
       </a-assets>
 
-      <a-sky src={`#${currentImage.id}`} rotation="0 -130 0" />
+      <a-sky src={`#${patanImages[currentIndex].id}`} rotation="0 -130 0" />
 
       <a-entity camera look-controls wasd-controls position="0 1.6 0" />
       <a-cursor fuse="true" fuse-timeout="1000" color="white" />
 
-      {/* Next Arrow */}
-      {currentImage.nextPosition && (
-        <a-entity position={currentImage.nextPosition}>
-          <a-image
+      {/* Next Button */}
+      {currentIndex < patanImages.length - 1 && (
+        <a-entity position="2 2 -4">
+          <a-plane
             id="next-hotspot"
-            src="#arrow-icon"
             class="clickable"
-            height="1"
-            width="1"
-            rotation={currentImage.nextRotation}
-            material="opacity: 0.7; transparent: true"
-            animation__mouseenter="property: scale; to: 2 2 2; dur: 300; startEvents: mouseenter"
-            animation__mouseleave="property: scale; to: 1 1 1; dur: 300; startEvents: mouseleave"
-          />
+            color="green"
+            height="0.8"
+            width="2.5"
+            opacity="0.9"
+          >
+            <a-text value="Next" align="center" color="black" position="0 0 0.01" />
+          </a-plane>
         </a-entity>
       )}
 
-      {/* Undo Arrow */}
-      {currentImage.undoPosition && history.length > 0 && (
-        <a-entity position={currentImage.undoPosition}>
-          <a-image
+      {/* Undo Button */}
+      {history.length > 0 && (
+        <a-entity position="-2 2 -4">
+          <a-plane
             id="undo-button"
-            src="#arrow-icon"
             class="clickable"
-            height="1"
-            width="1"
-            rotation={currentImage.undoRotation}
-            material="opacity: 0.7; transparent: true"
-            animation__mouseenter="property: scale; to: 2 2 2; dur: 300; startEvents: mouseenter"
-            animation__mouseleave="property: scale; to: 1 1 1; dur: 300; startEvents: mouseleave"
-          />
+            color="orange"
+            height="0.8"
+            width="2.5"
+            opacity="0.9"
+          >
+            <a-text value="Undo" align="center" color="black" position="0 0 0.01" />
+          </a-plane>
         </a-entity>
       )}
+      <a-entity position="0 3 -4">
+        <a-plane id="home-button" color="red" height="0.6" width="2.5" opacity="0.9">
+          <a-text value="🏠 Home" align="center" color="white" position="0 0 0.01" />
+        </a-plane>
+      </a-entity>
 
-     
-
-            <a-entity position="3 0 -4">
-        {/* {patanImages.map((_, i) => (
+      {/* Progress Bar */}
+      <a-entity position="3 0 -4">
+        {patanImages.map((_, i) => (
           <a-box
             key={i}
             height="0.4"
@@ -130,25 +151,8 @@ function PatanScene({ onReturnHome }) {
             color={i <= currentIndex ? "lime" : "gray"}
             material="opacity: 0.8; transparent: true"
           />
-        ))} */}
-
-
-        <a-entity position="3 0 -4">
-  {patanImages.map((_, i) => (
-    <a-box
-      key={i}
-      height="0.4"
-      width="0.3"
-      depth="0.3"
-      position={`0 ${i * 0.5} 0`}
-      color={i <= currentIndex ? "lime" : "gray"}
-      material="opacity: 0.8; transparent: true"
-    />
-  ))}
-</a-entity>
-
+        ))}
       </a-entity>
-
     </a-scene>
   );
 }
