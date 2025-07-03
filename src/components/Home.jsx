@@ -7,7 +7,7 @@ const HomePage = () => {
 
   return (
     <div className="homepage">
-      <h1>🗺️ Guess the Heritage Site</h1>
+      <h1> Guess the Heritage Site</h1>
       <p>Explore 360° views and guess the heritage site on the map.</p>
       <button onClick={() => navigate("/tour")}>Start Game</button>
     </div>

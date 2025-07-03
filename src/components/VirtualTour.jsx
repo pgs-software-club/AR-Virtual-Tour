@@ -50,7 +50,7 @@ function VirtualTour() {
 
       {/* Guess Button */}
       {userGuess && (
-        <div style={{ position: "absolute", bottom: 10, left: 130, zIndex: 1000 }}>
+        <div style={{ position: "absolute", bottom: 40, left: 330, zIndex: 1000 }}>
           <button
             onClick={() => {
               const actual = sceneCoordinates[sceneName];
@@ -64,7 +64,7 @@ function VirtualTour() {
               });
             }}
           >
-            🎯 Guess
+           Guess
           </button>
         </div>
       )}
