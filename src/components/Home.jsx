@@ -1,7 +1,7 @@
 // src/components/Home.jsx
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import "./Home.css";
+import "/src/styles/Home.css"; // Adjust the path as necessary
 
 function Home() {
 const navigate = useNavigate();
