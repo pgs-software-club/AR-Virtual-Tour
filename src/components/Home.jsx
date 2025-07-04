@@ -1,17 +1,34 @@
+// src/components/Home.jsx
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import "/src/styles/Home.css"; // Adjust the path as necessary
+import "/src/styles/home.css";
 
-const HomePage = () => {
-  const navigate = useNavigate();
+function Home() {
+const navigate = useNavigate();
 
-  return (
-    <div className="homepage">
-      <h1> Guess the Heritage Site</h1>
-      <p>Explore 360° views and guess the heritage site on the map.</p>
-      <button onClick={() => navigate("/tour")}>Start Game</button>
-    </div>
-  );
+const startGame = () => {
+navigate("/tour");
 };
 
-export default HomePage;
+return (
+<div className="home-container">
+{/* Background Video */}
+<video autoPlay loop muted className="background-video">
+<source src="/assets/test.mp4" type="video/mp4" />
+Your browser does not support the video tag.
+</video>
+
+
+  {/* Overlay content */}
+  <div className="content-box">
+    <h1 className="title animated-title">🗺️ GeoVR Nepal</h1>
+    <p className="subtitle">Guess where the heritage site is located!</p>
+    <button className="start-button" onClick={startGame}>
+      🚀 Start Game
+    </button>
+  </div>
+</div>
+);
+}
+
+export default Home;
