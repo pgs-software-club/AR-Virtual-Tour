@@ -1,0 +1,35 @@
+body {
+  background: linear-gradient(to bottom, #be99ee, #fffde7);
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+.map-glow {
+  width: 50%;
+  height: 250px;
+  margin: 2rem auto;
+  border: 3px solid #7f5af0
+  border-radius: 12px;
+  overflow: hidden; /* Keeps the glow edges clean */
+  border: 2px solid #571366;
+  box-shadow: 0 0 6px 1px #4d105c;
+}
+
+/* Optional pulsing effect */
+@keyframes glowPulse {
+  0% {
+    box-shadow: 0 0 4px 1px #7f5af0;
+  }
+  50% {
+    box-shadow: 0 0 8px 3px #7f5af0;
+  }
+  100% {
+    box-shadow: 0 0 4px 1px #7f5af0;
+  }
+}
+
+.map-glow {
+  animation: glowPulse 2s infinite;
+}
+

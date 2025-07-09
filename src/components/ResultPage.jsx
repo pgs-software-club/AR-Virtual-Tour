@@ -2,6 +2,7 @@ import React from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { MapContainer, TileLayer, Marker, Polyline } from "react-leaflet";
 import L from "leaflet";
+import '../styles/ResultPage.css';
 
 // Person Icon
 const personIcon = L.icon({
@@ -42,13 +43,13 @@ function ResultPage() {
   return (
     <div style={{ padding: "1rem", textAlign: "center" }}>
       <h1>Result</h1>
-      <p><strong>Actual Location:</strong> ({actual.lat.toFixed(4)}, {actual.lng.toFixed(4)})</p>
+      {/* <p><strong>Actual Location:</strong> ({actual.lat.toFixed(4)}, {actual.lng.toFixed(4)})</p>
       <p><strong>Your Guess:</strong> ({guess.lat.toFixed(4)}, {guess.lng.toFixed(4)})</p>
-      <p><strong>Distance:</strong> {distance.toFixed(2)} km</p>
+      <p><strong>Distance:</strong> {distance.toFixed(2)} km</p> */}
       <h2> Your Score: {score} / 1000</h2>
 
       {/* Map with Line */}
-      <div style={{ width: "50%", height: "250px", margin: "2rem auto" }}>
+      <div className="map-glow">
         <MapContainer
           center={[actual.lat, actual.lng]}
           zoom={7}
