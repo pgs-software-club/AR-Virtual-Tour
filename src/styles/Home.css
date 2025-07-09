@@ -69,3 +69,46 @@
   transform: scale(1.05);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 }
+
+/* Popup overlay for name entry */
+.popup {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(255, 255, 255, 0.95);
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+  z-index: 2;
+  text-align: center;
+}
+
+/* Input styling inside popup */
+.popup input {
+  padding: 0.6rem 1rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #aaa;
+  margin-top: 0.5rem;
+  width: 80%;
+  max-width: 300px;
+}
+
+/* Confirm button in popup */
+.popup button {
+  margin-top: 1rem;
+  padding: 10px 20px;
+  font-size: 1rem;
+  border-radius: 20px;
+  border: none;
+  background-color: #58bfff;
+  color: black;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.popup button:hover {
+  background-color: #30a7eb;
+}
+
