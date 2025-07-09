@@ -1,56 +1,12 @@
-# 🏛️ Interactive AR-Powered Virtual Heritage Tour of Patan Durbar Square
+# React + Vite
 
-> A browser-based, interactive 360° virtual tour of Patan Durbar Square (UNESCO World Heritage Site), combining immersive panoramic images with AR features like hotspots, narration, and progress tracking.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
--
+Currently, two official plugins are available:
 
-## 📌 Project Overview
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
-This project simulates a guided tour experience of Patan Durbar Square using web-based AR and 360° imaging technologies. Users can explore monuments, read or listen to historical facts, navigate between scenes, and track their progress — all from a browser.
+## Expanding the ESLint configuration
 
-<!-- Future plan: apps -->
-
----
-
-## 🌟 Key Features
-
-- **360° Panoramic Views** – Immersive virtual sphere using high-resolution equirectangular images.
-- **Hotspot Mapping** – Clickable points show info and trigger voice narration.
-- **Text ↔ Voice Narration** – Toggle between text popups or auto speech using Web Speech API.
-- **Scene Navigation** – Arrows/menu to move through different scenes of Patan.
-- **Progress Tracking** – Visited spots tracked; optional badge/fact unlocks.
-<!-- - **Chatbot Tour Guide (Planned)** – Ask questions and get local AI-based answers. -->
-
----
-
-## 🧰 Technologies Used
-
-| Feature | Technology |
-|--------|-------------|
-| AR & 360° Scene Rendering | [A-Frame (WebVR)](https://aframe.io) |
-| Interactivity & Logic | JavaScript |
-| Speech Narration | Web Speech API |
-| UI Styling | HTML & CSS |
-| State & Data | JSON / `localStorage` |
-
----
-
-## 🧭 User Flow
-
-1. Open the tour in a web browser (desktop or mobile).
-2. Look around the 360° environment using mouse or mobile sensors.
-3. Click on **hotspots** to see details about temples and monuments.
-4. Choose between **text or voice** mode.
-5. Navigate to other scenes using arrows or menu.
-6. Track your exploration progress.
-7. Get badges or get a tour summary at the end.
-
----
-
-## 🛠️ How to Run Locally
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/pgs-software-club/AR-Virtual-Tour.git
-   cd AR-Virtual-Tour
-
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
