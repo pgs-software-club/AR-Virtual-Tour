@@ -30,7 +30,7 @@ function ResultPage() {
     );
   }
 
-  const { actual, guess, distance } = location.state;
+  const { actual, guess, distance, message } = location.state;
 
   const calculateScore = (dist) => {
     const D = 50;
@@ -42,12 +42,39 @@ function ResultPage() {
   return (
     <div style={{ padding: "1rem", textAlign: "center" }}>
       <h1>Result</h1>
-      <p><strong>Actual Location:</strong> ({actual.lat.toFixed(4)}, {actual.lng.toFixed(4)})</p>
-      <p><strong>Your Guess:</strong> ({guess.lat.toFixed(4)}, {guess.lng.toFixed(4)})</p>
-      <p><strong>Distance:</strong> {distance.toFixed(2)} km</p>
-      <h2> Your Score: {score} / 1000</h2>
+      <p>
+        <strong>Actual Location:</strong> (
+        {actual.lat.toFixed(4)}, {actual.lng.toFixed(4)})
+      </p>
 
-      {/* Map with Line */}
+      <p>
+        <strong>Your Guess:</strong>{" "}
+        {guess
+          ? `(${guess.lat.toFixed(4)}, ${guess.lng.toFixed(4)})`
+          : "❌ No guess made"}
+      </p>
+
+      <p>
+        <strong>Distance:</strong>{" "}
+        {guess ? `${distance.toFixed(2)} km` : "0 km"}
+      </p>
+
+      <h2>Your Score: {score} / 1000</h2>
+
+      {message && (
+        <div
+          style={{
+            marginTop: "10px",
+            fontSize: "16px",
+            color: "crimson",
+            fontWeight: "bold",
+          }}
+        >
+          {message}
+        </div>
+      )}
+
+      {/* Map Only If We Have a Guess */}
       <div style={{ width: "50%", height: "250px", margin: "2rem auto" }}>
         <MapContainer
           center={[actual.lat, actual.lng]}
@@ -61,27 +88,29 @@ function ResultPage() {
           {/* Actual Location Marker */}
           <Marker position={[actual.lat, actual.lng]} icon={actualIcon} />
 
-          {/* User Guess Marker */}
-          <Marker position={[guess.lat, guess.lng]} icon={personIcon} />
-
-          {/* Line Between Guess and Actual */}
-            <Polyline
-            positions={[
-              [actual.lat, actual.lng],
-              [guess.lat, guess.lng]
-            ]}
-            pathOptions={{
-              color: "black",
-              weight: 2,
-              dashArray: "10,10", // makes it dotted
-            }}
-          />
+          {/* Only show guess and polyline if guess exists */}
+          {guess && (
+            <>
+              <Marker position={[guess.lat, guess.lng]} icon={personIcon} />
+              <Polyline
+                positions={[
+                  [actual.lat, actual.lng],
+                  [guess.lat, guess.lng],
+                ]}
+                pathOptions={{
+                  color: "black",
+                  weight: 2,
+                  dashArray: "10,10",
+                }}
+              />
+            </>
+          )}
         </MapContainer>
       </div>
 
       <div>
-        <button onClick={() => navigate("/")}>Home</button>{" "}
-        <button onClick={() => navigate("/tour")}> Play Again</button>
+        <button onClick={() => navigate("/")}>🏠 Home</button>{" "}
+        <button onClick={() => navigate("/tour")}>🔄 Play Again</button>
       </div>
     </div>
   );
