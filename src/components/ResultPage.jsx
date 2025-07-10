@@ -81,8 +81,8 @@ function ResultPage() {
       </div>
 
       <div>
-        <button onClick={() => navigate("/")}>Home</button>{" "}
-        <button onClick={() => navigate("/tour")}> Play Again</button>
+        <button className="glow-button " onClick={() => navigate("/")}>Home</button>{" "}
+        <button className="glow-button " onClick={() => navigate("/tour")}> Play Again</button>
       </div>
     </div>
   );

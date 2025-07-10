@@ -32,4 +32,22 @@ body {
 .map-glow {
   animation: glowPulse 2s infinite;
 }
+.glow-button {
+  background-color: #8c499b;
+  color: white;
+  border: 2px solid #7f5af0;
+  padding: 0.6rem 1.2rem;
+  margin: 1rem 0.5rem;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 0 6px 1px #4d105c;
+  transition: background-color 0.3s ease;
+  animation: glowPulse 2s infinite;
+}
 
+.glow-button:hover {
+  background-color: #7f5af0;
+  color: white;
+}
