@@ -45,7 +45,7 @@ function VirtualTour() {
     <>
       {/* Navigation Header */}
       <div style={{ position: "absolute", top: 20, left: 20, zIndex: 999 }}>
-        <button onClick={() => navigate("/")}>🏠</button>
+        <button className="start-button" onClick={() => navigate("/")}>🏠</button>
       </div>
 
       {/* Guess Button */}

@@ -1,0 +1,18 @@
+.icon-button {
+  padding: 4px 8px;
+  font-size: 0.9rem;
+  line-height: 1;
+  background: #d77ee0;
+  border: 1px solid black;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 0 4px 1px #d77ee0;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.icon-button:hover {
+  box-shadow: 0 0 8px 2px #d77ee0;
+  transform: scale(1.05);
+}
+
+
