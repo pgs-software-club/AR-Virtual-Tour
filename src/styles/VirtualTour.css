@@ -1,6 +1,18 @@
+.home-button-container {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 999;
+}
+
+.home-icon {
+  width: 32px;
+  height: 32px;
+}
 .icon-button {
-  padding: 4px 8px;
-  font-size: 0.9rem;
+  padding: 2px 4px;
+  font-size: 0.6
+  rem;
   line-height: 1;
   background: #d77ee0;
   border: 1px solid black;
