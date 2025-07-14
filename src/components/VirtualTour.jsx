@@ -48,6 +48,8 @@ function VirtualTour() {
         <button onClick={() => navigate("/")}>🏠</button>
       </div>
 
+      <div style={{ position: "absolute", top: 20, right: 20, zIndex: 999, }} > <button onClick={() => navigate("/leaderboard")}>🏆 Leaderboard</button> </div>
+
       {/* Guess Button */}
       {userGuess && (
         <div style={{ position: "absolute", bottom: 40, left: 330, zIndex: 1000 }}>

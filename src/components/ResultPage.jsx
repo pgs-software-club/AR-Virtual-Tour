@@ -17,6 +17,22 @@ const actualIcon = L.icon({
   iconAnchor: [15, 30],
 });
 
+useEffect(() => {
+const playerName = getPlayerName();
+const score = calculatedScore; // Replace with your actual score variable
+
+fetch("http://localhost:5000/api/score", {
+method: "POST",
+headers: {
+"Content-Type": "application/json",
+},
+body: JSON.stringify({ name: playerName, score }),
+})
+.then((res) => res.json())
+.then((data) => console.log("Score saved", data))
+.catch((err) => console.error("Error saving score", err));
+}, []);
+
 function ResultPage() {
   const location = useLocation();
   const navigate = useNavigate();
