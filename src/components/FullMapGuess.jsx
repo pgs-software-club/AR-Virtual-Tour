@@ -3,7 +3,7 @@ import MapGuess from "./MapGuess";
 
 function FullMapGuess({ guess, onGuessSelected, onSubmit }) {
   const [localGuess, setLocalGuess] = useState(guess || null);
-  const [countdown, setCountdown] = useState(10);
+  const [countdown, setCountdown] = useState(5);
 
   // Countdown for auto-submit
   useEffect(() => {

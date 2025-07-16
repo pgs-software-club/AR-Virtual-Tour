@@ -1,0 +1,41 @@
+[33m766e2fc[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mgame[m[33m, [m[1;31morigin/game[m[33m, [m[1;31morigin/backend[m[33m, [m[1;32mbackend[m[33m)[m HEAD@{0}: merge backend: Fast-forward
+[33m7e3dd4c[m HEAD@{1}: checkout: moving from backend to game
+[33m766e2fc[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mgame[m[33m, [m[1;31morigin/game[m[33m, [m[1;31morigin/backend[m[33m, [m[1;32mbackend[m[33m)[m HEAD@{2}: commit (merge): leaderboard added
+[33m36de54c[m HEAD@{3}: commit: leaderboard on frontend
+[33m8cc2e6f[m HEAD@{4}: checkout: moving from game to backend
+[33m7e3dd4c[m HEAD@{5}: pull origin game: Fast-forward
+[33mbaea564[m HEAD@{6}: checkout: moving from backend to game
+[33m8cc2e6f[m HEAD@{7}: commit: backend setup
+[33mf7263ac[m[33m ([m[1;31morigin/map[m[33m, [m[1;31morigin/main-layout[m[33m, [m[1;32mmap[m[33m, [m[1;32mmain-layout[m[33m)[m HEAD@{8}: checkout: moving from game to backend
+[33mbaea564[m HEAD@{9}: checkout: moving from main to game
+[33m1ddc58b[m[33m ([m[1;31morigin/main[m[33m, [m[1;32mmain[m[33m)[m HEAD@{10}: commit (merge): merge game in main
+[33m6c0e83a[m HEAD@{11}: checkout: moving from game to main
+[33mbaea564[m HEAD@{12}: commit: save name on local storage
+[33mf7263ac[m[33m ([m[1;31morigin/map[m[33m, [m[1;31morigin/main-layout[m[33m, [m[1;32mmap[m[33m, [m[1;32mmain-layout[m[33m)[m HEAD@{13}: checkout: moving from backend to game
+[33mf7263ac[m[33m ([m[1;31morigin/map[m[33m, [m[1;31morigin/main-layout[m[33m, [m[1;32mmap[m[33m, [m[1;32mmain-layout[m[33m)[m HEAD@{14}: checkout: moving from backend to backend
+[33mf7263ac[m[33m ([m[1;31morigin/map[m[33m, [m[1;31morigin/main-layout[m[33m, [m[1;32mmap[m[33m, [m[1;32mmain-layout[m[33m)[m HEAD@{15}: checkout: moving from main-layout to backend
+[33mf7263ac[m[33m ([m[1;31morigin/map[m[33m, [m[1;31morigin/main-layout[m[33m, [m[1;32mmap[m[33m, [m[1;32mmain-layout[m[33m)[m HEAD@{16}: checkout: moving from map to main-layout
+[33mf7263ac[m[33m ([m[1;31morigin/map[m[33m, [m[1;31morigin/main-layout[m[33m, [m[1;32mmap[m[33m, [m[1;32mmain-layout[m[33m)[m HEAD@{17}: checkout: moving from dev to map
+[33mac42547[m[33m ([m[1;32mdev[m[33m)[m HEAD@{18}: checkout: moving from main-layout to dev
+[33m6c1f1fc[m HEAD@{19}: checkout: moving from game to main-layout
+[33mf7263ac[m[33m ([m[1;31morigin/map[m[33m, [m[1;31morigin/main-layout[m[33m, [m[1;32mmap[m[33m, [m[1;32mmain-layout[m[33m)[m HEAD@{20}: checkout: moving from main-layout to game
+[33m6c1f1fc[m HEAD@{21}: checkout: moving from main-layout to main-layout
+[33m6c1f1fc[m HEAD@{22}: checkout: moving from map to main-layout
+[33mf7263ac[m[33m ([m[1;31morigin/map[m[33m, [m[1;31morigin/main-layout[m[33m, [m[1;32mmap[m[33m, [m[1;32mmain-layout[m[33m)[m HEAD@{23}: pull origin game: Fast-forward
+[33m1d4d0b6[m HEAD@{24}: checkout: moving from game to map
+[33mf7263ac[m[33m ([m[1;31morigin/map[m[33m, [m[1;31morigin/main-layout[m[33m, [m[1;32mmap[m[33m, [m[1;32mmain-layout[m[33m)[m HEAD@{25}: pull origin game: Fast-forward
+[33mecfc400[m HEAD@{26}: pull origin game: Fast-forward
+[33m56ec7fe[m HEAD@{27}: commit: making the guess button visible
+[33m57332f9[m HEAD@{28}: commit: first stage of project completed
+[33m472966a[m HEAD@{29}: commit (merge): map branch merged into game branch
+[33m90194bf[m HEAD@{30}: pull origin game: Fast-forward
+[33m50eab8a[m HEAD@{31}: reset: moving to HEAD
+[33m50eab8a[m HEAD@{32}: checkout: moving from map to game
+[33m1d4d0b6[m HEAD@{33}: commit: result with actual distance in map
+[33m919a46a[m HEAD@{34}: checkout: moving from game to map
+[33m50eab8a[m HEAD@{35}: reset: moving to HEAD
+[33m50eab8a[m HEAD@{36}: pull origin game: Fast-forward
+[33m52f23ea[m HEAD@{37}: checkout: moving from map to game
+[33m919a46a[m HEAD@{38}: commit: map guess added
+[33m52f23ea[m HEAD@{39}: checkout: moving from game to map
+[33m52f23ea[m HEAD@{40}: commit (initial): Add VirtualTour component updates in game branch
