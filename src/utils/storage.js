@@ -1,2 +1,7 @@
-export const getPlayerName = () => localStorage.getItem("playerName");
-export const setPlayerName = (name) => localStorage.setItem("playerName", name);
+export function getPlayerName() {
+return localStorage.getItem("playerName");
+}
+
+export function setPlayerName(name) {
+localStorage.setItem("playerName", name);
+}
