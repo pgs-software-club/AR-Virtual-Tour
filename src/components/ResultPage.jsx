@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { MapContainer, TileLayer, Marker, Polyline } from "react-leaflet";
 import L from "leaflet";
@@ -12,7 +12,7 @@ const personIcon = L.icon({
 
 // Marker for actual location
 const actualIcon = L.icon({
-  iconUrl: '/assets/images/location.png',
+  iconUrl: '/assets/images/location.png', 
   iconSize: [30, 30],
   iconAnchor: [15, 30],
 });
@@ -30,7 +30,7 @@ function ResultPage() {
     );
   }
 
-  const { actual, guess, distance } = location.state;
+  const { actual, guess, distance, message } = location.state;
 
   const calculateScore = (dist) => {
     const D = 50;
@@ -39,31 +39,42 @@ function ResultPage() {
 
   const score = calculateScore(distance);
 
-  useEffect(() => {
-    const playerName = localStorage.getItem("playerName"); // Or use getPlayerName() if using helper
-    if (!playerName) return;
-
-    fetch("http://localhost:5000/api/score", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ name: playerName, score }),
-    })
-      .then((res) => res.json())
-      .then((data) => console.log("Score saved", data))
-      .catch((err) => console.error("Error saving score", err));
-  }, [score]);
-
   return (
     <div style={{ padding: "1rem", textAlign: "center" }}>
       <h1>Result</h1>
-      <p><strong>Actual Location:</strong> ({actual.lat.toFixed(4)}, {actual.lng.toFixed(4)})</p>
-      <p><strong>Your Guess:</strong> ({guess.lat.toFixed(4)}, {guess.lng.toFixed(4)})</p>
-      <p><strong>Distance:</strong> {distance.toFixed(2)} km</p>
+      <p>
+        <strong>Actual Location:</strong> (
+        {actual.lat.toFixed(4)}, {actual.lng.toFixed(4)})
+      </p>
+
+      <p>
+        <strong>Your Guess:</strong>{" "}
+        {guess
+          ? `(${guess.lat.toFixed(4)}, ${guess.lng.toFixed(4)})`
+          : "❌ No guess made"}
+      </p>
+
+      <p>
+        <strong>Distance:</strong>{" "}
+        {guess ? `${distance.toFixed(2)} km` : "0 km"}
+      </p>
+
       <h2>Your Score: {score} / 1000</h2>
 
-      {/* Map with markers and line */}
+      {message && (
+        <div
+          style={{
+            marginTop: "10px",
+            fontSize: "16px",
+            color: "crimson",
+            fontWeight: "bold",
+          }}
+        >
+          {message}
+        </div>
+      )}
+
+      {/* Map Only If We Have a Guess */}
       <div style={{ width: "50%", height: "250px", margin: "2rem auto" }}>
         <MapContainer
           center={[actual.lat, actual.lng]}
@@ -74,18 +85,32 @@ function ResultPage() {
             attribution='&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a>'
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
+          {/* Actual Location Marker */}
           <Marker position={[actual.lat, actual.lng]} icon={actualIcon} />
-          <Marker position={[guess.lat, guess.lng]} icon={personIcon} />
-          <Polyline
-            positions={[[actual.lat, actual.lng], [guess.lat, guess.lng]]}
-            pathOptions={{ color: "black", weight: 2, dashArray: "10,10" }}
-          />
+
+          {/* Only show guess and polyline if guess exists */}
+          {guess && (
+            <>
+              <Marker position={[guess.lat, guess.lng]} icon={personIcon} />
+              <Polyline
+                positions={[
+                  [actual.lat, actual.lng],
+                  [guess.lat, guess.lng],
+                ]}
+                pathOptions={{
+                  color: "black",
+                  weight: 2,
+                  dashArray: "10,10",
+                }}
+              />
+            </>
+          )}
         </MapContainer>
       </div>
 
       <div>
-        <button onClick={() => navigate("/")}>Home</button>{" "}
-        <button onClick={() => navigate("/tour")}>Play Again</button>
+        <button onClick={() => navigate("/")}>🏠 Home</button>{" "}
+        <button onClick={() => navigate("/tour")}>🔄 Play Again</button>
       </div>
     </div>
   );
