@@ -116,22 +116,21 @@ function SwoyambhuScene({ onReturnHome }) {
       )}
 
       {/* Progress Tracker */}
-      <a-entity position="3 1 -4">
-       <a-entity position="3 0 -4">
-  {swoyambhuImages.map((_, i) => (
-    <a-box
-      key={i}
-      height="0.4"
-      width="0.3"
-      depth="0.3"
-      position={`0 ${i * 0.5} 0`}
-      color={i <= currentIndex ? "lime" : "gray"}
-      material="opacity: 0.8; transparent: true"
-    />
-  ))}
-</a-entity>
-
-      </a-entity>
+      {/* <a-entity position="3 1 -4">
+        <a-entity position="3 0 -4">
+          {swoyambhuImages.map((_, i) => (
+            <a-box
+              key={i}
+              height="0.4"
+              width="0.3"
+              depth="0.3"
+              position={`0 ${i * 0.5} 0`}
+              color={i <= currentIndex ? "lime" : "gray"}
+              material="opacity: 0.8; transparent: true"
+            />
+          ))}
+        </a-entity>
+      </a-entity> */}
     </a-scene>
   );
 }

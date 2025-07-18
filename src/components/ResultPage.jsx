@@ -1,7 +1,8 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { MapContainer, TileLayer, Marker, Polyline } from "react-leaflet";
 import L from "leaflet";
+import { getPlayerName } from "../utils/storage";
 
 // Person Icon
 const personIcon = L.icon({
@@ -21,6 +22,8 @@ function ResultPage() {
   const location = useLocation();
   const navigate = useNavigate();
 
+  const [rank, setRank] = useState(null);
+
   if (!location.state) {
     return (
       <div>
@@ -39,49 +42,80 @@ function ResultPage() {
 
   const score = calculateScore(distance);
 
+  // useEffect(() => {
+  //   const name = localStorage.getItem("playerName") || "Anonymous";
+
+  //   const saveScore = async () => {
+  //     try {
+  //       // Save to backend
+  //       const res = await fetch("http://localhost:5000/api/score", {
+  //         method: "POST",
+  //         headers: { "Content-Type": "application/json" },
+  //         body: JSON.stringify({ name, score }),
+  //       });
+
+  //       const saveData = await res.json();
+  //       console.log("✅ Backend updated:", saveData);
+
+  //       // Fetch updated leaderboard
+  //       const response = await fetch("http://localhost:5000/api/leaderboard");
+  //       const leaderboard = await response.json();
+
+  //       leaderboard.sort((a, b) => b.score - a.score);
+  //       localStorage.setItem("leaderboard", JSON.stringify(leaderboard));
+
+  //       // Find player rank
+  //       const index = leaderboard.findIndex((entry) => entry.name === name && entry.score === score);
+  //       setRank(index >= 0 ? index + 1 : null);
+  //     } catch (err) {
+  //       console.error("❌ Error during save/fetch:", err);
+  //     }
+  //   };
+
+  //   saveScore();
+  // }, [score]);
+
   useEffect(() => {
-    const name = localStorage.getItem("playerName") || "Anonymous";
+  const name = localStorage.getItem("playerName") || "Anonymous";
 
-    const saveScore = async () => {
-      try {
-        // Save to backend
-        const res = await fetch("http://localhost:5000/api/score", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name, score }),
-        });
+  const saveScore = async () => {
+    try {
+      // Save to backend
+      await fetch("http://localhost:5000/api/score", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, score }),
+      });
 
-        const saveData = await res.json();
-        console.log("✅ Backend updated:", saveData);
+      // Get player rank from new API
+      const rankRes = await fetch(`http://localhost:5000/api/rank/${name}`);
+      const rankData = await rankRes.json();
 
-        // Fetch updated leaderboard
-        const response = await fetch("http://localhost:5000/api/leaderboard");
-        const leaderboard = await response.json();
-
-        leaderboard.sort((a, b) => b.score - a.score);
-        localStorage.setItem("leaderboard", JSON.stringify(leaderboard));
-      } catch (err) {
-        console.error("❌ Error during save/fetch:", err);
+      if (rankData.rank) {
+        setRank(rankData.rank);
       }
-    };
+    } catch (err) {
+      console.error("❌ Error saving score or fetching rank:", err);
+    }
+  };
 
-    saveScore();
-  }, [score]);
+  saveScore();
+}, [score]);
 
   return (
     <div style={{ padding: "1rem", textAlign: "center" }}>
       <h1>Result</h1>
-      <p>
+      {/* <p>
         <strong>Actual Location:</strong> (
         {actual.lat.toFixed(4)}, {actual.lng.toFixed(4)})
-      </p>
+      </p> */}
 
-      <p>
+      {/* <p>
         <strong>Your Guess:</strong>{" "}
         {guess
           ? `(${guess.lat.toFixed(4)}, ${guess.lng.toFixed(4)})`
           : "❌ No guess made"}
-      </p>
+      </p> */}
 
       <p>
         <strong>Distance:</strong>{" "}
@@ -89,6 +123,8 @@ function ResultPage() {
       </p>
 
       <h2>Your Score: {score} / 1000</h2>
+
+      {rank && <h3>🏅 Your Rank: #{rank}</h3>}
 
       {message && (
         <div

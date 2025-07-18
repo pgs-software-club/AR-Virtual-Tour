@@ -116,7 +116,7 @@ function BoudhaScene({ onReturnHome }) {
       )}
 
       {/* Progress Tracker */}
-      <a-entity position="3 1 -4">
+      {/* <a-entity position="3 1 -4">
         <a-entity position="3 0 -4">
           {boudhaImages.map((_, i) => (
             <a-box
@@ -130,7 +130,7 @@ function BoudhaScene({ onReturnHome }) {
             />
           ))}
         </a-entity>
-      </a-entity>
+      </a-entity> */}
     </a-scene>
   );
 }

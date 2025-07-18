@@ -116,7 +116,7 @@ function BhaktapurScene({ onReturnHome }) {
       )}
 
       {/* Progress Tracker */}
-      <a-entity position="3 0 -4">
+      {/* <a-entity position="3 0 -4">
         {bhaktapurImages.map((_, i) => (
           <a-box
             key={i}
@@ -128,7 +128,7 @@ function BhaktapurScene({ onReturnHome }) {
             material="opacity: 0.8; transparent: true"
           />
         ))}
-      </a-entity>
+      </a-entity> */}
     </a-scene>
   );
 }

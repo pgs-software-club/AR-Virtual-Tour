@@ -39,4 +39,22 @@ router.get("/leaderboard", async (req, res) => {
   }
 });
 
+// Rank for resultPage
+router.get("/rank/:name", async (req, res) => {
+  const { name } = req.params;
+
+  try {
+    const players = await Player.find().sort({ score: -1 });
+    const rank = players.findIndex(player => player.name === name);
+    if (rank === -1) {
+      return res.status(404).json({ message: "Player not found" });
+    }
+
+    res.json({ rank: rank + 1 }); // rank is zero-indexed
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
 export default router;
