@@ -1,18 +1,18 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { MapContainer, TileLayer, Marker, Polyline } from "react-leaflet";
 import L from "leaflet";
 
 // Person Icon
 const personIcon = L.icon({
-  iconUrl: '/assets/images/person.png',
+  iconUrl: "/assets/images/person.png",
   iconSize: [40, 40],
   iconAnchor: [20, 40],
 });
 
 // Marker for actual location
 const actualIcon = L.icon({
-  iconUrl: '/assets/images/location.png', 
+  iconUrl: "/assets/images/location.png",
   iconSize: [30, 30],
   iconAnchor: [15, 30],
 });
@@ -38,6 +38,35 @@ function ResultPage() {
   };
 
   const score = calculateScore(distance);
+
+  useEffect(() => {
+    const name = localStorage.getItem("playerName") || "Anonymous";
+
+    const saveScore = async () => {
+      try {
+        // Save to backend
+        const res = await fetch("http://localhost:5000/api/score", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, score }),
+        });
+
+        const saveData = await res.json();
+        console.log("✅ Backend updated:", saveData);
+
+        // Fetch updated leaderboard
+        const response = await fetch("http://localhost:5000/api/leaderboard");
+        const leaderboard = await response.json();
+
+        leaderboard.sort((a, b) => b.score - a.score);
+        localStorage.setItem("leaderboard", JSON.stringify(leaderboard));
+      } catch (err) {
+        console.error("❌ Error during save/fetch:", err);
+      }
+    };
+
+    saveScore();
+  }, [score]);
 
   return (
     <div style={{ padding: "1rem", textAlign: "center" }}>
@@ -85,10 +114,7 @@ function ResultPage() {
             attribution='&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a>'
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
-          {/* Actual Location Marker */}
           <Marker position={[actual.lat, actual.lng]} icon={actualIcon} />
-
-          {/* Only show guess and polyline if guess exists */}
           {guess && (
             <>
               <Marker position={[guess.lat, guess.lng]} icon={personIcon} />
