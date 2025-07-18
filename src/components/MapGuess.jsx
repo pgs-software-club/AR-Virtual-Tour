@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { MapContainer, TileLayer, Marker, useMapEvents } from "react-leaflet";
 import L from "leaflet";
 
@@ -23,32 +23,44 @@ function haversineDistance(p1, p2) {
   return R * c;
 }
 
-function LocationMarker({ onGuess }) {
-  const [position, setPosition] = useState(null);
-
+function LocationMarker({ position, onGuess }) {
   useMapEvents({
     click(e) {
-      setPosition(e.latlng);
-      onGuess(e.latlng); // Sends coordinates to parent
+      onGuess(e.latlng);
     },
   });
 
   return position ? <Marker position={position} icon={personIcon} /> : null;
 }
 
-const MapGuess = ({ onGuessSelected }) => {
+const MapGuess = ({ guess, onGuessSelected, fullScreen = false }) => {
+  const containerStyle = fullScreen
+    ? { width: "100%", height: "100%" }
+    : {
+        position: "absolute",
+        bottom: 20,
+        left: 20,
+        zIndex: 1000,
+        width: "300px",
+        height: "200px",
+        border: "2px solid black",
+      };
+
   return (
-    <div style={{ position: "absolute", bottom: 20, left: 20, zIndex: 1000, width: "300px", height: "200px", border: "2px solid black" }}>
-      <MapContainer center={[27.7, 85.3]} zoom={7} style={{ width: "100%", height: "100%" }}>
+    <div style={containerStyle}>
+      <MapContainer
+        center={guess ? [guess.lat, guess.lng] : [27.7, 85.3]}
+        zoom={guess ? 9 : 7}
+        style={{ width: "100%", height: "100%" }}
+      >
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
-        <LocationMarker onGuess={onGuessSelected} />
+        <LocationMarker position={guess} onGuess={onGuessSelected} />
       </MapContainer>
     </div>
   );
 };
 
-// Export haversine function too for use in VirtualTour
 export { MapGuess as default, haversineDistance };
