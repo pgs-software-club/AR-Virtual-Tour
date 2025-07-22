@@ -10,6 +10,7 @@ import MapGuess, { haversineDistance } from "../components/MapGuess";
 import Timer from "../components/Timer";
 import FullMapGuess from "../components/FullMapGuess";
 
+
 const sceneComponents = [
   { name: "patan", component: PatanScene },
   { name: "swoyambhu", component: SwoyambhuScene },
@@ -28,7 +29,6 @@ function VirtualTour() {
   const [selectedSceneIndex, setSelectedSceneIndex] = useState(null);
   const [userGuess, setUserGuess] = useState(null);
   const [timeUp, setTimeUp] = useState(false);
-  const [showFullMap, setShowFullMap] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -38,15 +38,28 @@ function VirtualTour() {
 
   const handleTimeUp = () => {
     setTimeUp(true);
-    setShowFullMap(true);  // Auto show full map on time up
   };
 
   const handleFinalSubmit = (coords) => {
     const sceneName = sceneComponents[selectedSceneIndex].name;
     const actual = sceneCoordinates[sceneName];
 
-    const distance = coords ? haversineDistance(actual, coords) : 0;
+    if (!coords) {
+      // No guess submitted
+      navigate("/result", {
+        state: {
+          actual,
+          guess: null,
+          distance: 0,
+          message: "❌ No guess submitted. Score is 0.",
+        },
+      });
+      return;
+    }
 
+    const distance = haversineDistance(actual, coords);
+
+    // Save to localStorage for leaderboard
     const leaderboardEntry = {
       location: sceneName,
       distance: distance.toFixed(2),
@@ -57,12 +70,13 @@ function VirtualTour() {
     existing.push(leaderboardEntry);
     localStorage.setItem("leaderboard", JSON.stringify(existing));
 
+    // Navigate to result page
     navigate("/result", {
       state: {
         actual,
         guess: coords,
         distance,
-        // message: coords ? null : "❌ No guess submitted. Score is 0.",
+        message: null,
       },
     });
   };
@@ -73,6 +87,7 @@ function VirtualTour() {
 
   return (
     <>
+      {/* Navigation Buttons */}
       <div style={{ position: "absolute", top: 20, left: 20, zIndex: 999 }}>
         <button onClick={() => navigate("/")}>🏠 Home</button>
       </div>
@@ -81,60 +96,31 @@ function VirtualTour() {
         <button onClick={() => navigate("/leaderboard")}>🏆 Leaderboard</button>
       </div>
 
-      {!timeUp && <Timer totalTime={4} onComplete={handleTimeUp} />}
+      {/* Countdown Timer */}
+      {!timeUp && <Timer totalTime={5} onComplete={handleTimeUp} />}
 
+      {/* Submit Guess Button */}
+      {!timeUp && userGuess && (
+        <div style={{ position: "absolute", bottom: 40, left: 330, zIndex: 1000 }}>
+          <button onClick={() => handleFinalSubmit(userGuess)}>
+            📍 Submit Guess
+          </button>
+        </div>
+      )}
+
+      {/* Render VR Scene */}
       <SelectedScene
         onReturnHome={() => navigate("/")}
         onUserGuess={(coords) => setUserGuess(coords)}
       />
 
-      {!timeUp && (
-        <>
-          <MapGuess
-            guess={userGuess}
-            onGuessSelected={(coords) => setUserGuess(coords)}
-          />
-
-          {/* Small button to show full map */}
-          <div style={{ position: "absolute", bottom: 230, left: 20, zIndex: 1001 }}>
-            <button
-              onClick={() => setShowFullMap(true)}
-              style={{
-                padding: "6px 12px",
-                fontSize: "14px",
-                borderRadius: "6px",
-                backgroundColor: "#007BFF",
-                color: "white",
-                border: "none",
-                cursor: "pointer",
-              }}
-            >
-              🔍 Open Full Map
-            </button>
-          </div>
-
-          {userGuess && (
-            <div style={{ position: "absolute", bottom: 40, left: 330, zIndex: 1000 }}>
-              <button
-                onClick={() => handleFinalSubmit(userGuess)}
-                style={{
-                  padding: "10px 20px",
-                  fontSize: "16px",
-                  borderRadius: "8px",
-                  backgroundColor: "#4CAF50",
-                  color: "white",
-                  border: "none",
-                  cursor: "pointer",
-                }}
-              >
-                📍 Submit Guess
-              </button>
-            </div>
-          )}
-        </>
-      )}
-
-      {(timeUp || showFullMap) && (
+      {/* Render Map */}
+      {!timeUp ? (
+        <MapGuess
+          guess={userGuess}
+          onGuessSelected={(coords) => setUserGuess(coords)}
+        />
+      ) : (
         <FullMapGuess
           guess={userGuess}
           onGuessSelected={(coords) => setUserGuess(coords)}

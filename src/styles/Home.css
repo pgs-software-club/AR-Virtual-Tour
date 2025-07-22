@@ -1,113 +1,165 @@
-/* Full page layout */
+/* src/styles/home.css */
+
+
+
+
+
+
 .home-wrapper {
-  position: relative;
-  width: 100vw;
-  height: 100vh;
-  overflow: hidden;
-}
-
-/* Fullscreen video background */
-.video-element {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  object-fit: cover;
-  z-index: 0;
-  filter: brightness(0.7);
-}
-
-/* Centered top title */
-.title {
-  position: absolute;
-  top: 40px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 3rem;
-  color: rgb(244, 241, 241);
-  z-index: 1;
-}
-/* Subtitle */
-.subtitle {
-    position: absolute;
-  top: 120px; /* adjust as needed */
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 1.25rem;
-  color: rgb(241, 236, 236);
-   z-index: 1;
-}
-/* Bottom-centered content box */
-.home-container {
-  position: absolute;
-  bottom: 60px;
-  left: 50%;
-  transform: translateX(-50%);
   text-align: center;
-  z-index: 1;
+  padding: 40px 20px;
+  background: linear-gradient(to bottom right, #1a1a40, #2c2c70);
+  min-height: 100vh;
+  color: white;
+}
+
+.main-title {
+  font-size: 4rem;
+  font-weight: bold;
+  margin-bottom: 0.2em;
+}
+
+.vr-gradient {
+  background: linear-gradient(to right, #ff5f6d, #ffc371);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  font-size: 2.2rem;
+  font-weight: 600;
+  margin-bottom: 0.2em;
+}
+
+.tagline {
+  font-size: 1.2rem;
+  margin-bottom: 2em;
+  color: #ccc;
+}
+
+.popup {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  border-radius: 16px;
+  display: inline-block;
+}
+
+.popup input {
+  padding: 10px;
+  margin-top: 10px;
+  margin-right: 10px;
+  border-radius: 8px;
+  border: none;
+}
+
+.popup button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #e63946;
+  color: white;
+  cursor: pointer;
+}
+
+.feature-card {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 30px;
+  border-radius: 20px;
+  display: inline-block;
+  max-width: 800px;
+  width: 100%;
+}
+
+.features {
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+
+.feature {
+  margin: 15px;
+  flex: 1;
+  min-width: 200px;
+}
+
+.feature-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.feature-icon.red {
+  color: #e63946;
+}
+
+.feature-icon.yellow {
+  color: #f4a261;
+}
+
+.feature-icon.green {
+  color: #2a9d8f;
+}
+
+.actions {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
   gap: 20px;
 }
 
-
-/* Start button */
-.start-button {
-  padding: 15px 30px;
-  font-size: 1.2rem;
-  color: black;
-  background: rgb(162, 214, 245);
-  border: 2px solid black;
-  border-radius: 30px;
+.start-button, .leaderboard-button {
+  padding: 12px 24px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 50px;
   cursor: pointer;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: all 0.3s ease;
+  font-weight: bold;
+}
+
+.start-button {
+  background: #e63946;
+  color: white;
 }
 
 .start-button:hover {
   transform: scale(1.05);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  background: #ff4d5a;
 }
 
-/* Popup overlay for name entry */
-.popup {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background-color: rgba(255, 255, 255, 0.95);
-  padding: 2rem;
-  border-radius: 10px;
-  box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
-  z-index: 2;
-  text-align: center;
+.leaderboard-button {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: 2px solid #888;
 }
 
-/* Input styling inside popup */
-.popup input {
-  padding: 0.6rem 1rem;
-  font-size: 1rem;
-  border-radius: 8px;
-  border: 1px solid #aaa;
-  margin-top: 0.5rem;
-  width: 80%;
-  max-width: 300px;
+.leaderboard-button:hover {
+  transform: scale(1.05);
+  background: rgba(255, 255, 255, 0.2);
+  border-color: white;
 }
 
-/* Confirm button in popup */
-.popup button {
-  margin-top: 1rem;
-  padding: 10px 20px;
-  font-size: 1rem;
-  border-radius: 20px;
-  border: none;
-  background-color: #58bfff;
-  color: black;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+  .main-title {
+    font-size: 3rem;
+  }
 
-.popup button:hover {
-  background-color: #30a7eb;
+  .subtitle {
+    font-size: 1.8rem;
+  }
+
+  .features {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .actions {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .feature {
+    min-width: unset;
+  }
 }
