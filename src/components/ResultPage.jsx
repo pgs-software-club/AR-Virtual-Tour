@@ -3,14 +3,12 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { MapContainer, TileLayer, Marker, Polyline } from "react-leaflet";
 import L from "leaflet";
 
-// Person Icon
 const personIcon = L.icon({
   iconUrl: "/assets/images/person.png",
   iconSize: [40, 40],
   iconAnchor: [20, 40],
 });
 
-// Marker for actual location
 const actualIcon = L.icon({
   iconUrl: "/assets/images/location.png",
   iconSize: [30, 30],
@@ -32,19 +30,19 @@ function ResultPage() {
 
   const { actual, guess, distance, message } = location.state;
 
-  const calculateScore = (dist) => {
+  const calculateScore = (dist, hasGuess) => {
+    if (!hasGuess) return 0;  // ✅ If no guess, score is 0
     const D = 50;
     return Math.max(0, Math.round(1000 * Math.exp(-dist / D)));
   };
 
-  const score = calculateScore(distance);
+  const score = calculateScore(distance, !!guess);
 
   useEffect(() => {
     const name = localStorage.getItem("playerName") || "Anonymous";
 
     const saveScore = async () => {
       try {
-        // Save to backend
         const res = await fetch("http://localhost:5000/api/score", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -54,7 +52,6 @@ function ResultPage() {
         const saveData = await res.json();
         console.log("✅ Backend updated:", saveData);
 
-        // Fetch updated leaderboard
         const response = await fetch("http://localhost:5000/api/leaderboard");
         const leaderboard = await response.json();
 
@@ -72,8 +69,7 @@ function ResultPage() {
     <div style={{ padding: "1rem", textAlign: "center" }}>
       <h1>Result</h1>
       <p>
-        <strong>Actual Location:</strong> (
-        {actual.lat.toFixed(4)}, {actual.lng.toFixed(4)})
+        <strong>Actual Location:</strong> ({actual.lat.toFixed(4)}, {actual.lng.toFixed(4)})
       </p>
 
       <p>
@@ -103,7 +99,6 @@ function ResultPage() {
         </div>
       )}
 
-      {/* Map Only If We Have a Guess */}
       <div style={{ width: "50%", height: "250px", margin: "2rem auto" }}>
         <MapContainer
           center={[actual.lat, actual.lng]}

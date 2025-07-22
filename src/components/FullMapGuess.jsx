@@ -2,24 +2,29 @@ import React, { useEffect, useState } from "react";
 import MapGuess from "./MapGuess";
 
 function FullMapGuess({ guess, onGuessSelected, onSubmit }) {
-  const [localGuess, setLocalGuess] = useState(guess || null);
+  const [localGuess, setLocalGuess] = useState(guess);
   const [countdown, setCountdown] = useState(5);
 
-  // Countdown for auto-submit
   useEffect(() => {
     const timer = setInterval(() => {
       setCountdown((prev) => {
-        const next = prev - 1;
-        if (next <= 0) {
+        if (prev <= 1) {
           clearInterval(timer);
-          onSubmit(localGuess || null); // ✅ auto-submit even if no guess
+          onSubmit(localGuess || null);
+          return 0;
         }
-        return next;
+        return prev - 1;
       });
     }, 1000);
 
     return () => clearInterval(timer);
   }, [localGuess, onSubmit]);
+
+  useEffect(() => {
+    if (guess) {
+      setLocalGuess(guess);
+    }
+  }, [guess]);
 
   return (
     <div
@@ -29,7 +34,7 @@ function FullMapGuess({ guess, onGuessSelected, onSubmit }) {
         left: 0,
         width: "100vw",
         height: "100vh",
-        backgroundColor: "rgba(0, 0, 0, 0.7)",
+        backgroundColor: "rgba(0, 0, 0, 0.8)",
         zIndex: 2000,
         display: "flex",
         alignItems: "center",
@@ -37,31 +42,29 @@ function FullMapGuess({ guess, onGuessSelected, onSubmit }) {
         flexDirection: "column",
       }}
     >
-      {/* Countdown Timer */}
       <div
         style={{
           position: "absolute",
           top: 20,
           right: 30,
           color: "white",
-          background: "#222",
-          padding: "6px 12px",
+          background: "#333",
+          padding: "8px 14px",
           fontSize: "18px",
-          borderRadius: "8px",
+          borderRadius: "10px",
         }}
       >
         Auto-submit in: {countdown}s
       </div>
 
-      {/* Centered Square Map */}
       <div
         style={{
-          width: "350px",
-          height: "350px",
+          width: "80%",
+          height: "70%",
           backgroundColor: "white",
-          border: "3px solid white",
           borderRadius: "12px",
           overflow: "hidden",
+          boxShadow: "0 0 20px rgba(0,0,0,0.5)",
         }}
       >
         <MapGuess
@@ -69,29 +72,27 @@ function FullMapGuess({ guess, onGuessSelected, onSubmit }) {
           guess={localGuess}
           onGuessSelected={(coords) => {
             setLocalGuess(coords);
-            onGuessSelected(coords); // Update parent
+            onGuessSelected(coords);
           }}
         />
       </div>
 
-      {/* Submit Button */}
-      <div style={{ marginTop: "20px" }}>
-        <button
-          onClick={() => onSubmit(localGuess)}
-          disabled={!localGuess}
-          style={{
-            padding: "10px 20px",
-            fontSize: "16px",
-            borderRadius: "8px",
-            backgroundColor: localGuess ? "#4CAF50" : "#999",
-            color: "white",
-            border: "none",
-            cursor: localGuess ? "pointer" : "not-allowed",
-          }}
-        >
-          📍 Submit Guess
-        </button>
-      </div>
+      <button
+        onClick={() => onSubmit(localGuess)}
+        disabled={!localGuess}
+        style={{
+          marginTop: "20px",
+          padding: "12px 24px",
+          fontSize: "18px",
+          borderRadius: "8px",
+          backgroundColor: localGuess ? "#4CAF50" : "#888",
+          color: "white",
+          border: "none",
+          cursor: localGuess ? "pointer" : "not-allowed",
+        }}
+      >
+        📍 Submit Guess
+      </button>
     </div>
   );
 }
