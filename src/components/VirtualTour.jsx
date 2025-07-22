@@ -10,6 +10,8 @@ import MapGuess, { haversineDistance } from "../components/MapGuess";
 import Timer from "../components/Timer";
 import FullMapGuess from "../components/FullMapGuess";
 
+import "../styles/VirtualTour.css";
+
 const sceneComponents = [
   { name: "patan", component: PatanScene },
   { name: "swoyambhu", component: SwoyambhuScene },
@@ -38,7 +40,7 @@ function VirtualTour() {
 
   const handleTimeUp = () => {
     setTimeUp(true);
-    setShowFullMap(true);  // Auto show full map on time up
+    setShowFullMap(true); // Auto show full map on time up
   };
 
   const handleFinalSubmit = (coords) => {
@@ -81,7 +83,7 @@ function VirtualTour() {
         <button onClick={() => navigate("/leaderboard")}>🏆 Leaderboard</button>
       </div>
 
-      {!timeUp && <Timer totalTime={4} onComplete={handleTimeUp} />}
+      {!timeUp && <Timer totalTime={45} onComplete={handleTimeUp} />}
 
       <SelectedScene
         onReturnHome={() => navigate("/")}
@@ -90,13 +92,22 @@ function VirtualTour() {
 
       {!timeUp && (
         <>
-          <MapGuess
-            guess={userGuess}
-            onGuessSelected={(coords) => setUserGuess(coords)}
-          />
+          <div className="map-container">
+            <MapGuess
+              guess={userGuess}
+              onGuessSelected={(coords) => setUserGuess(coords)}
+            />
+          </div>
 
           {/* Small button to show full map */}
-          <div style={{ position: "absolute", bottom: 230, left: 20, zIndex: 1001 }}>
+          {/* <div
+            style={{
+              position: "absolute",
+              bottom: 230,
+              left: 20,
+              zIndex: 1001,
+            }}
+          >
             <button
               onClick={() => setShowFullMap(true)}
               style={{
@@ -111,21 +122,13 @@ function VirtualTour() {
             >
               🔍 Open Full Map
             </button>
-          </div>
+          </div> */}
 
           {userGuess && (
-            <div style={{ position: "absolute", bottom: 40, left: 330, zIndex: 1000 }}>
+            <div className="submit-button-container">
               <button
                 onClick={() => handleFinalSubmit(userGuess)}
-                style={{
-                  padding: "10px 20px",
-                  fontSize: "16px",
-                  borderRadius: "8px",
-                  backgroundColor: "#4CAF50",
-                  color: "white",
-                  border: "none",
-                  cursor: "pointer",
-                }}
+                className="submit-button"
               >
                 📍 Submit Guess
               </button>
