@@ -1,0 +1,49 @@
+/* VirtualTour.css */
+
+.map-container {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  width: 300px;
+  height: 200px;
+  z-index: 1000;
+}
+
+/* Submit button container (default position for desktop) */
+.submit-button-container {
+  position: absolute;
+  bottom: 40px;
+  left: 330px;
+  z-index: 1000;
+}
+
+.submit-button {
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 8px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+/* Responsive overrides for smaller screens */
+@media (max-width: 768px) {
+  .map-container {
+    left: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 36vh;
+  }
+  
+  .submit-button-container {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: calc(36vh + 12px); /* place it just above the map */
+  }
+
+  .submit-button {
+    font-size: 15px;
+    padding: 10px 18px;
+  }
+}

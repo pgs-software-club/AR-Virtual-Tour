@@ -38,11 +38,11 @@ const MapGuess = ({ guess, onGuessSelected, fullScreen = false }) => {
     ? { width: "100%", height: "100%" }
     : {
         position: "absolute",
-        bottom: 20,
-        left: 20,
+        bottom: 0,
+        left: 0,
         zIndex: 1000,
-        width: "300px",
-        height: "200px",
+        width: "100%",
+        height: "100%",
         border: "2px solid black",
       };
 
