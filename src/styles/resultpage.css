@@ -1,76 +1,92 @@
+/* Base Styling */
+
+
 .result-container {
-  padding: 1rem;
+  padding: 1.5rem;
   max-width: 900px;
   margin: 0 auto;
   text-align: center;
   font-family: "Segoe UI", sans-serif;
-  color: #2d3436;
+  background: linear-gradient(135deg,  #1a1a40, #2c2c70);
+  color: #ecf0f1;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
 }
 
+/* Title */
 .result-title {
-  font-size: 2rem;
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #ff7675;
   margin-bottom: 1rem;
-  color: #0984e3;
 }
 
+/* Info Box */
 .info-box {
-  background-color: #f1f2f6;
-  padding: 1rem;
-  border-radius: 10px;
-  margin-bottom: 1.5rem;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  background-color: #ff5f6d
+  padding: 1.5rem;
+  border-radius: 15px;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.05);
 }
 
+/* Score */
 .score-display {
-  color: #27ae60;
-  font-size: 1.5rem;
-  margin-top: 1rem;
+  color: #ffffff;
+  font-size: 2rem;
+  font-weight: 600;
+  margin-top: 1.2rem;
 }
 
+/* Message */
 .message {
   margin-top: 10px;
-  font-size: 1rem;
-  color: crimson;
+  font-size: 1.1rem;
+  color: #9e4f3e;
   font-weight: bold;
 }
 
+/* Map Wrapper */
 .map-wrapper {
   width: 90%;
   height: 350px;
   margin: 2rem auto;
-  border-radius: 10px;
+  border-radius: 15px;
   overflow: hidden;
-  border: 2px solid #dcdde1;
+  border: 3px solid #ff0101;
 }
 
+/* Buttons */
 .button-group {
-  margin-top: 1.5rem;
+  margin-top: 2rem;
 }
 
 .button-group button {
-  padding: 0.7rem 1.4rem;
+  padding: 0.8rem 1.6rem;
   margin: 0.5rem;
-  font-size: 1rem;
-  background-color: #0984e3;
+  font-size: 1.1rem;
+  font-weight: 500;
+  background: linear-gradient(45deg, #2e4fe0, #e76794);
   color: white;
   border: none;
-  border-radius: 8px;
+  border-radius: 12px;
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  transition: transform 0.2s ease, background 0.3s ease;
 }
 
 .button-group button:hover {
-  background-color: #74b9ff;
+  background: linear-gradient(45deg, #e17055, #bba8a8);
+  transform: scale(1.05);
 }
 
-/* Responsive Styles */
+/* Responsive Design */
 @media (max-width: 600px) {
   .result-title {
-    font-size: 1.5rem;
+    font-size: 1.5rem
   }
 
   .score-display {
-    font-size: 1.2rem;
+    font-size: 1.4rem;
   }
 
   .map-wrapper {
@@ -78,7 +94,7 @@
   }
 
   .button-group button {
-    width: 90%;
-    margin-top: 0.6rem;
+    width: 100%;
+    margin: 0.4rem 0;
   }
 }
