@@ -60,7 +60,7 @@ body {
   background: rgba(255, 255, 255, 0.06);
   border: 2px solid transparent;
   border-radius: 16px;
-  padding: 1rem 1.2rem;
+  padding: 0.3rem 1.2rem;
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -171,12 +171,12 @@ body {
 }
 
 /* Mobile responsive */
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   .leaderboard-card {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
-    padding: 1rem;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.3rem;
   }
 
   .score {
