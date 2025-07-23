@@ -73,17 +73,17 @@ function ResultPage() {
       <h1 className="result-title">🎯 Your Round Results</h1>
 
       <div className="info-box">
-        <p>
+        {/* <p>
           <strong>📍 Actual Location:</strong> (
           {actual.lat.toFixed(4)}, {actual.lng.toFixed(4)})
-        </p>
+        </p> */}
 
-        <p>
+        {/* <p>
           <strong>🧍 Your Guess:</strong>{" "}
           {guess
             ? `(${guess.lat.toFixed(4)}, ${guess.lng.toFixed(4)})`
             : "❌ No guess made"}
-        </p>
+        </p> */}
 
         <p>
           <strong>📏 Distance:</strong>{" "}
