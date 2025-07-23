@@ -1,5 +1,6 @@
 // import "../styles/leaderboard.css";
 import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { getPlayerName } from "../utils/storage";
 import "../styles/leaderboard.css";
 
@@ -24,6 +25,7 @@ const getInitials = (name) => {
 function Leaderboard() {
   const [players, setPlayers] = useState([]);
   const currentPlayer = getPlayerName();
+  const navigate = useNavigate();
 
   const fetchLeaderboard = () => {
     fetch("http://localhost:5000/api/leaderboard")
@@ -37,6 +39,10 @@ function Leaderboard() {
     const interval = setInterval(fetchLeaderboard, 10000); // every 10s
     return () => clearInterval(interval);
   }, []);
+
+  const handleStartPlaying = () => {
+    navigate("/tour");
+  };
 
   return (
     <div className="leaderboard-container">
@@ -69,7 +75,9 @@ function Leaderboard() {
         })}
       </div>
 
-      <button className="start-button">▶ Start Playing</button>
+      <button className="start-button" onClick={handleStartPlaying}>
+        ▶ Start Playing
+      </button>
     </div>
   );
 }
