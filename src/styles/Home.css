@@ -63,7 +63,7 @@
   white-space: nowrap;
   border-right: 3px solid white;
   width: 0;
-  animation: typing 2.5s steps(30, end) forwards, blinkCaret 0.8s step-end infinite;
+  animation: typing 1s steps(30, end) forwards, blinkCaret 0.8s step-end infinite;
 }
 
 /* === Gradient VR Text === */
@@ -80,7 +80,7 @@
   margin-bottom: 0.2em;
   opacity: 0;
   animation: fadeInUp 1s ease forwards;
-  animation-delay: 2.6s;
+  animation-delay: 0.5s;
 }
 
 /* === Tagline === */
@@ -90,7 +90,7 @@
   color: #ccc;
   opacity: 0;
   animation: fadeInUp 1s ease forwards;
-  animation-delay: 3.2s;
+  animation-delay: 1s;
 }
 
 /* === Popup === */
@@ -100,7 +100,7 @@
   border-radius: 16px;
   display: inline-block;
   opacity: 0;
-  animation: zoomIn 0.8s ease-in-out forwards;
+  animation: zoomIn 0.5s ease-in-out forwards;
   animation-delay: 3.5s;
 }
 
@@ -131,7 +131,7 @@
   width: 100%;
   opacity: 0;
   animation: fadeInUp 1s ease-in-out forwards;
-  animation-delay: 4s;
+  animation-delay: 0.5s;
 }
 
 .features {
@@ -172,7 +172,7 @@
   gap: 20px;
   opacity: 0;
   animation: fadeInUp 1s ease forwards;
-  animation-delay: 4.5s;
+  animation-delay: 0.5s;
 }
 
 .start-button, .leaderboard-button {
