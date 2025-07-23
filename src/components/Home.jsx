@@ -31,10 +31,12 @@ function Home() {
   return (
     <div className="home-wrapper">
       <h1 className="main-title">
-        GEO <span className="vr-gradient">VR</span>
+        GEO <span className="vr-gradient">VR</span> 
       </h1>
-      <h2 className="subtitle">Nepal</h2>
-      <p className="tagline">Explore the Himalayas in Virtual Reality</p>
+      <h2 className="subtitle">Nepal </h2>
+         {/* <img className="nepal-flag" src="/assets/F.png" alt="Nepal Flag" /> */}
+
+    
 
       {!isReady ? (
         <div className="popup">
