@@ -10,7 +10,7 @@ import MapGuess, { haversineDistance } from "../components/MapGuess";
 import Timer from "../components/Timer";
 import FullMapGuess from "../components/FullMapGuess";
 
-import "../styles/VirtualTour.css";
+import "../styles/VirtualTour.css"; // Keep the style import
 
 const sceneComponents = [
   { name: "patan", component: PatanScene },
@@ -30,7 +30,7 @@ function VirtualTour() {
   const [selectedSceneIndex, setSelectedSceneIndex] = useState(null);
   const [userGuess, setUserGuess] = useState(null);
   const [timeUp, setTimeUp] = useState(false);
-  const [showFullMap, setShowFullMap] = useState(false);
+  const [showFullMap, setShowFullMap] = useState(false); // Added to fix showFullMap usage
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -47,7 +47,19 @@ function VirtualTour() {
     const sceneName = sceneComponents[selectedSceneIndex].name;
     const actual = sceneCoordinates[sceneName];
 
-    const distance = coords ? haversineDistance(actual, coords) : 0;
+    if (!coords) {
+      navigate("/result", {
+        state: {
+          actual,
+          guess: null,
+          distance: 0,
+          message: "",
+        },
+      });
+      return;
+    }
+
+    const distance = haversineDistance(actual, coords);
 
     const leaderboardEntry = {
       location: sceneName,
@@ -64,7 +76,7 @@ function VirtualTour() {
         actual,
         guess: coords,
         distance,
-        // message: coords ? null : "❌ No guess submitted. Score is 0.",
+        message: null,
       },
     });
   };
@@ -75,6 +87,7 @@ function VirtualTour() {
 
   return (
     <>
+      {/* Navigation Buttons */}
       <div style={{ position: "absolute", top: 20, left: 20, zIndex: 999 }}>
         <button onClick={() => navigate("/")}>🏠 Home</button>
       </div>
@@ -83,58 +96,32 @@ function VirtualTour() {
         <button onClick={() => navigate("/leaderboard")}>🏆 Leaderboard</button>
       </div>
 
-      {!timeUp && <Timer totalTime={45} onComplete={handleTimeUp} />}
+      {/* Countdown Timer */}
+      {!timeUp && <Timer totalTime={5} onComplete={handleTimeUp} />}
 
+      {/* Submit Guess Button */}
+      {!timeUp && userGuess && (
+        <div style={{ position: "absolute", bottom: 40, left: 330, zIndex: 1000 }}>
+          <button onClick={() => handleFinalSubmit(userGuess)}>
+            📍 Submit Guess
+          </button>
+        </div>
+      )}
+
+      {/* Render VR Scene */}
       <SelectedScene
         onReturnHome={() => navigate("/")}
         onUserGuess={(coords) => setUserGuess(coords)}
       />
 
+      {/* Map View */}
       {!timeUp && (
-        <>
-          <div className="map-container">
-            <MapGuess
-              guess={userGuess}
-              onGuessSelected={(coords) => setUserGuess(coords)}
-            />
-          </div>
-
-          {/* Small button to show full map */}
-          {/* <div
-            style={{
-              position: "absolute",
-              bottom: 230,
-              left: 20,
-              zIndex: 1001,
-            }}
-          >
-            <button
-              onClick={() => setShowFullMap(true)}
-              style={{
-                padding: "6px 12px",
-                fontSize: "14px",
-                borderRadius: "6px",
-                backgroundColor: "#007BFF",
-                color: "white",
-                border: "none",
-                cursor: "pointer",
-              }}
-            >
-              🔍 Open Full Map
-            </button>
-          </div> */}
-
-          {userGuess && (
-            <div className="submit-button-container">
-              <button
-                onClick={() => handleFinalSubmit(userGuess)}
-                className="submit-button"
-              >
-                📍 Submit Guess
-              </button>
-            </div>
-          )}
-        </>
+        <div className="map-container">
+          <MapGuess
+            guess={userGuess}
+            onGuessSelected={(coords) => setUserGuess(coords)}
+          />
+        </div>
       )}
 
       {(timeUp || showFullMap) && (

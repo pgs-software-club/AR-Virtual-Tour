@@ -1,7 +1,10 @@
+
 import React, { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { MapContainer, TileLayer, Marker, Polyline } from "react-leaflet";
 import L from "leaflet";
+import "leaflet/dist/leaflet.css";
+import "../styles/resultpage.css";
 
 const personIcon = L.icon({
   iconUrl: "/assets/images/person.png",
@@ -21,7 +24,7 @@ function ResultPage() {
 
   if (!location.state) {
     return (
-      <div>
+      <div className="result-container">
         <h2>No result data</h2>
         <button onClick={() => navigate("/")}>Back to Home</button>
       </div>
@@ -31,7 +34,7 @@ function ResultPage() {
   const { actual, guess, distance, message } = location.state;
 
   const calculateScore = (dist, hasGuess) => {
-    if (!hasGuess) return 0;  // ✅ If no guess, score is 0
+    if (!hasGuess) return 0;
     const D = 50;
     return Math.max(0, Math.round(1000 * Math.exp(-dist / D)));
   };
@@ -66,43 +69,37 @@ function ResultPage() {
   }, [score]);
 
   return (
-    <div style={{ padding: "1rem", textAlign: "center" }}>
-      <h1>Result</h1>
-      <p>
-        <strong>Actual Location:</strong> ({actual.lat.toFixed(4)}, {actual.lng.toFixed(4)})
-      </p>
+    <div className="result-container">
+      <h1 className="result-title">🎯 Your Round Results</h1>
 
-      <p>
-        <strong>Your Guess:</strong>{" "}
-        {guess
-          ? `(${guess.lat.toFixed(4)}, ${guess.lng.toFixed(4)})`
-          : "❌ No guess made"}
-      </p>
+      <div className="info-box">
+        <p>
+          <strong>📍 Actual Location:</strong> (
+          {actual.lat.toFixed(4)}, {actual.lng.toFixed(4)})
+        </p>
 
-      <p>
-        <strong>Distance:</strong>{" "}
-        {guess ? `${distance.toFixed(2)} km` : "0 km"}
-      </p>
+        <p>
+          <strong>🧍 Your Guess:</strong>{" "}
+          {guess
+            ? `(${guess.lat.toFixed(4)}, ${guess.lng.toFixed(4)})`
+            : "❌ No guess made"}
+        </p>
 
-      <h2>Your Score: {score} / 1000</h2>
+        <p>
+          <strong>📏 Distance:</strong>{" "}
+          {guess ? `${distance.toFixed(2)} km` : "0 km"}
+        </p>
 
-      {message && (
-        <div
-          style={{
-            marginTop: "10px",
-            fontSize: "16px",
-            color: "crimson",
-            fontWeight: "bold",
-          }}
-        >
-          {message}
-        </div>
-      )}
+        <h2 className="score-display">🏆 Your Score: {score} / 1000</h2>
 
-      <div style={{ width: "50%", height: "250px", margin: "2rem auto" }}>
+        {message && <div className="message">{message}</div>}
+      </div>
+
+      <div className="map-wrapper">
         <MapContainer
           center={[actual.lat, actual.lng]}
           zoom={7}
+          scrollWheelZoom={false}
           style={{ width: "100%", height: "100%" }}
         >
           <TileLayer
@@ -129,8 +126,8 @@ function ResultPage() {
         </MapContainer>
       </div>
 
-      <div>
-        <button onClick={() => navigate("/")}>🏠 Home</button>{" "}
+      <div className="button-group">
+        <button onClick={() => navigate("/")}>🏠 Home</button>
         <button onClick={() => navigate("/tour")}>🔄 Play Again</button>
       </div>
     </div>
