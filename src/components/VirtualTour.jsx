@@ -22,7 +22,8 @@ import Timer from "../components/Timer";
 import FullMapGuess from "../components/FullMapGuess";
 
 
-import "../styles/VirtualTour.css"; // Keep the style import
+import "../styles/VirtualTour.css";
+import { FaHome, FaTrophy } from "react-icons/fa";
 
 const sceneComponents = [
   { name: "patan", component: PatanScene },
@@ -66,7 +67,7 @@ function VirtualTour() {
   const [selectedSceneIndex, setSelectedSceneIndex] = useState(null);
   const [userGuess, setUserGuess] = useState(null);
   const [timeUp, setTimeUp] = useState(false);
-  const [showFullMap, setShowFullMap] = useState(false); // Added to fix showFullMap usage
+  const [showFullMap, setShowFullMap] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -83,19 +84,7 @@ function VirtualTour() {
     const sceneName = sceneComponents[selectedSceneIndex].name;
     const actual = sceneCoordinates[sceneName];
 
-    if (!coords) {
-      navigate("/result", {
-        state: {
-          actual,
-          guess: null,
-          distance: 0,
-          message: "",
-        },
-      });
-      return;
-    }
-
-    const distance = haversineDistance(actual, coords);
+    const distance = coords ? haversineDistance(actual, coords) : 0;
 
     const leaderboardEntry = {
       location: sceneName,
@@ -112,7 +101,7 @@ function VirtualTour() {
         actual,
         guess: coords,
         distance,
-        message: null,
+        // message: coords ? null : "❌ No guess submitted. Score is 0.",
       },
     });
   };
@@ -123,13 +112,19 @@ function VirtualTour() {
 
   return (
     <>
-      {/* Navigation Buttons */}
-      <div style={{ position: "absolute", top: 20, left: 20, zIndex: 999 }}>
-        <button onClick={() => navigate("/")}>🏠 Home</button>
-      </div>
+      <div className="top-bar">
+        <button className="icon-button" onClick={() => navigate("/")}>
+          <FaHome size={20} />
+        </button>
 
-      <div style={{ position: "absolute", top: 20, right: 20, zIndex: 999 }}>
-        <button onClick={() => navigate("/leaderboard")}>🏆 Leaderboard</button>
+        <Timer totalTime={487} onComplete={handleTimeUp} className="icon-button" />
+
+        <button
+          className="icon-button"
+          onClick={() => navigate("/leaderboard")}
+        >
+          <FaTrophy size={20} />
+        </button>
       </div>
 
       {/* Countdown Timer */}
@@ -150,14 +145,51 @@ function VirtualTour() {
         onUserGuess={(coords) => setUserGuess(coords)}
       />
 
-      {/* Map View */}
       {!timeUp && (
-        <div className="map-container">
-          <MapGuess
-            guess={userGuess}
-            onGuessSelected={(coords) => setUserGuess(coords)}
-          />
-        </div>
+        <>
+          <div className="map-container">
+            <MapGuess
+              guess={userGuess}
+              onGuessSelected={(coords) => setUserGuess(coords)}
+            />
+          </div>
+
+          {/* Small button to show full map */}
+          {/* <div
+            style={{
+              position: "absolute",
+              bottom: 230,
+              left: 20,
+              zIndex: 1001,
+            }}
+          >
+            <button
+              onClick={() => setShowFullMap(true)}
+              style={{
+                padding: "6px 12px",
+                fontSize: "14px",
+                borderRadius: "6px",
+                backgroundColor: "#007BFF",
+                color: "white",
+                border: "none",
+                cursor: "pointer",
+              }}
+            >
+              🔍 Open Full Map
+            </button>
+          </div> */}
+
+          {userGuess && (
+            <div className="submit-button-container">
+              <button
+                onClick={() => handleFinalSubmit(userGuess)}
+                className="submit-button"
+              >
+                Submit Guess
+              </button>
+            </div>
+          )}
+        </>
       )}
 
       {(timeUp || showFullMap) && (
