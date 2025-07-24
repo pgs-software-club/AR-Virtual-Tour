@@ -117,7 +117,7 @@ function VirtualTour() {
           <FaHome size={20} />
         </button>
 
-        <Timer totalTime={487} onComplete={handleTimeUp} className="icon-button" />
+        <Timer totalTime={120} onComplete={handleTimeUp} className="icon-button" />
 
         <button
           className="icon-button"
