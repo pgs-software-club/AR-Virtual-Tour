@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
+import { FaHome, FaTrophy } from "react-icons/fa";
 
 function Timer({
-  totalTime = 45,
+  totalTime = 120,
   onComplete = () => {},
   onTick = () => {},
   autoStart = true,

@@ -5,6 +5,7 @@ import { MapContainer, TileLayer, Marker, Polyline } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "../styles/resultpage.css";
+import { FaHome, FaTrophy } from "react-icons/fa";
 
 const personIcon = L.icon({
   iconUrl: "/assets/images/person.png",
@@ -70,7 +71,7 @@ function ResultPage() {
 
   return (
     <div className="result-container">
-      <h1 className="result-title">🎯 Your Round Results</h1>
+      <h1 className="result-title"> Your Round Results</h1>
 
       <div className="info-box">
         {/* <p>
@@ -90,7 +91,7 @@ function ResultPage() {
           {guess ? `${distance.toFixed(2)} km` : "0 km"}
         </p>
 
-        <h2 className="score-display">🏆 Your Score: {score} / 1000</h2>
+        <h2 className="score-display"><FaTrophy size={20} /> Score: {score} / 1000</h2>
 
         {message && <div className="message">{message}</div>}
       </div>
@@ -106,7 +107,7 @@ function ResultPage() {
             attribution='&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a>'
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
-          <Marker position={[actual.lat, actual.lng]} icon={actualIcon} />
+          <Marker position={[actual.lat, actual.lng]} icon={actualIcon} />   {/*return name of actual location*/}
           {guess && (
             <>
               <Marker position={[guess.lat, guess.lng]} icon={personIcon} />
@@ -127,7 +128,7 @@ function ResultPage() {
       </div>
 
       <div className="button-group">
-        <button onClick={() => navigate("/")}>🏠 Home</button>
+        <button onClick={() => navigate("/")}><FaHome size={20} /> Home</button>
         <button onClick={() => navigate("/tour")}>🔄 Play Again</button>
       </div>
     </div>

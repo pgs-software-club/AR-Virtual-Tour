@@ -128,13 +128,13 @@ function VirtualTour() {
       </div>
 
       {/* Countdown Timer */}
-      {!timeUp && <Timer totalTime={30} onComplete={handleTimeUp} />}
+      {!timeUp && <Timer totalTime={120} onComplete={handleTimeUp} />}
 
       {/* Submit Guess Button */}
       {!timeUp && userGuess && (
         <div style={{ position: "absolute", bottom: 40, left: 330, zIndex: 1000 }}>
           <button onClick={() => handleFinalSubmit(userGuess)}>
-            📍 Submit Guess
+            Submit Guess
           </button>
         </div>
       )}
