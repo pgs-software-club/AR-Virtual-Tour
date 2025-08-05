@@ -91,6 +91,8 @@ function ResultPage() {
           {guess ? `${distance.toFixed(2)} km` : "0 km"}
         </p>
 
+        
+
         <h2 className="score-display"><FaTrophy size={20} /> Score: {score} / 1000</h2>
 
         {message && <div className="message">{message}</div>}

@@ -42,7 +42,6 @@ const sceneComponents = [
   { name: "changunarayan", component: ChangunarayanScene },
   { name: "pokhara", component: PokharaScene }, 
 
-  
 ];
 
 const sceneCoordinates = {
