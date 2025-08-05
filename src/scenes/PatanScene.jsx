@@ -137,7 +137,7 @@ function PatanScene({ onReturnHome, onUserGuess }) {
       )}
 
 
-      {/* Progress Bar */}
+      {/* Progress Bar
       <a-entity position="3 0 -4">
         {patanImages.map((_, i) => (
           <a-box
@@ -150,7 +150,7 @@ function PatanScene({ onReturnHome, onUserGuess }) {
             material="opacity: 0.8; transparent: true"
           />
         ))}
-      </a-entity>
+      </a-entity> */}
     </a-scene>
   );
 }
