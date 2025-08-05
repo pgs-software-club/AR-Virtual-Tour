@@ -1,4 +1,3 @@
-
 import React, { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { MapContainer, TileLayer, Marker, Polyline } from "react-leaflet";
@@ -32,7 +31,7 @@ function ResultPage() {
     );
   }
 
-  const { actual, guess, distance, message } = location.state;
+  const { actual, guess, distance, message, sceneName } = location.state;
 
   const calculateScore = (dist, hasGuess) => {
     if (!hasGuess) return 0;
@@ -87,11 +86,20 @@ function ResultPage() {
         </p> */}
 
         <p>
-          <strong>📏 Distance:</strong>{" "}
+          <strong> Distance:</strong>{" "}
           {guess ? `${distance.toFixed(2)} km` : "0 km"}
         </p>
 
-        <h2 className="score-display"><FaTrophy size={20} /> Score: {score} / 1000</h2>
+        {sceneName && (
+          <p>
+            <strong> Location:</strong>{" "}
+            {sceneName.charAt(0).toUpperCase() + sceneName.slice(1)}
+          </p>
+        )}
+
+        <h2 className="score-display">
+          <FaTrophy size={20} /> Score: {score} / 1000
+        </h2>
 
         {message && <div className="message">{message}</div>}
       </div>
@@ -107,7 +115,8 @@ function ResultPage() {
             attribution='&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a>'
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
-          <Marker position={[actual.lat, actual.lng]} icon={actualIcon} />   {/*return name of actual location*/}
+          <Marker position={[actual.lat, actual.lng]} icon={actualIcon} />{" "}
+          {/*return name of actual location*/}
           {guess && (
             <>
               <Marker position={[guess.lat, guess.lng]} icon={personIcon} />
@@ -128,7 +137,9 @@ function ResultPage() {
       </div>
 
       <div className="button-group">
-        <button onClick={() => navigate("/")}><FaHome size={20} /> Home</button>
+        <button onClick={() => navigate("/")}>
+          <FaHome size={20} /> Home
+        </button>
         <button onClick={() => navigate("/tour")}>🔄 Play Again</button>
       </div>
     </div>
