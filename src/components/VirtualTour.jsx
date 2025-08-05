@@ -26,21 +26,21 @@ import "../styles/VirtualTour.css";
 import { FaHome, FaTrophy } from "react-icons/fa";
 
 const sceneComponents = [
-  // { name: "patan", component: PatanScene },
+  { name: "patan", component: PatanScene },
   { name: "swoyambhu", component: SwoyambhuScene },
-  // { name: "boudha", component: BoudhaScene },
-  // { name: "bhaktapur", component: BhaktapurScene },
-  // { name: "lumbini", component: LumbiniScene },
-  // { name: "halesi", component: HalesiMahadevScene },
-  // { name: "janakpur", component: JanakpurScene },
-  // { name: "manakamana", component: ManakamanaScene },
-  // { name: "everest", component: MountEverestScene },
-  // { name: "pashupatinath", component: PashupatinathScene },
-  // { name: "pathibhara", component: PathibharaScene },
-  // { name: "worldpeacepagoda", component: WorldPeacePagodaScene },
-  // { name: "basantpur", component: BasantpurScene },
-  // { name: "changunarayan", component: ChangunarayanScene },
-  // { name: "pokhara", component: PokharaScene }, 
+  { name: "boudha", component: BoudhaScene },
+  { name: "bhaktapur", component: BhaktapurScene },
+  { name: "lumbini", component: LumbiniScene },
+  { name: "halesi", component: HalesiMahadevScene },
+  { name: "janakpur", component: JanakpurScene },
+  { name: "manakamana", component: ManakamanaScene },
+  { name: "everest", component: MountEverestScene },
+  { name: "pashupatinath", component: PashupatinathScene },
+  { name: "pathibhara", component: PathibharaScene },
+  { name: "worldpeacepagoda", component: WorldPeacePagodaScene },
+  { name: "basantpur", component: BasantpurScene },
+  { name: "changunarayan", component: ChangunarayanScene },
+  { name: "pokhara", component: PokharaScene }, 
 
   
 ];
