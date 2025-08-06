@@ -25,7 +25,7 @@ const changunarayanImages = [
     alt: "Changunarayan Temple View 3",
     nextPosition: null,
     nextRotation: null,
-    undoPosition: "-4 -2 -4",
+    undoPosition: "-2 -2 -4",
     undoRotation: "-45 0 220",
   },
 ];

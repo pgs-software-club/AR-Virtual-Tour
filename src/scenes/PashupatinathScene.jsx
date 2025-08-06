@@ -25,7 +25,7 @@ const pashupatinathImages = [
     alt: "Pashupatinath View 3",
     nextPosition: null,
     nextRotation: null,
-    undoPosition: "-5 -2 -4",
+    undoPosition: "-4 -3 -4",
     undoRotation: "-45 0 220",
   },
 ];

@@ -26,7 +26,7 @@ const basantpurImages = [
     nextPosition: null,
     nextRotation: null,
     undoPosition: "-5 -2 -4",
-    undoRotation: "-45 0 220",
+    undoRotation: "-66 0 220",
   },
 ];
 

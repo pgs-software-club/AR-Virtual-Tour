@@ -6,7 +6,7 @@ const peacePagodaImages = [
     src: "/assets/peacepegoda/1.jpg",
     alt: "World Peace Pagoda View 1",
     nextPosition: "2 -1 -4",
-    nextRotation: "-45 0 0",
+    nextRotation: "-45 0 -29",
     undoPosition: null,
     undoRotation: null,
   },

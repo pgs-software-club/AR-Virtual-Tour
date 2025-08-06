@@ -5,7 +5,7 @@ const manakamanaImages = [
     id: "manakamana1",
     src: "/assets/Manakamna/m3.jpg",
     alt: "Manakamana View 1",
-    nextPosition: "1.5 -1 -3.5",
+    nextPosition: "1 -1 -3.5",
     nextRotation: "-45 0 0",
     undoPosition: null,
     undoRotation: null,

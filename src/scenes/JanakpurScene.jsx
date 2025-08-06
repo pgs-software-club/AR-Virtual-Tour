@@ -14,9 +14,9 @@ const janakpurImages = [
     id: "janakpur2",
     src: "/assets/Janakpur/j2.jpg",
     alt: "Janakpur View 2",
-    nextPosition: "-2 -2 -6",
+    nextPosition: "1 -3 -4",
     nextRotation: "-45 0 0",
-    undoPosition: "-2 -3 -6",
+    undoPosition: "1 -3 -3",
     undoRotation: "-45 0 180",
   },
   {

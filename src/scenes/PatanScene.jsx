@@ -6,7 +6,7 @@ const patanImages = [
     id: "patan1",
     src: "/assets/patan/1.jpg",
     alt: "Patan View 1",
-    nextPosition: "1 0.2 -3",
+    nextPosition: " 0 -3",
     nextRotation: "-45 0 0",
     undoPosition: null,
     undoRotation: null,

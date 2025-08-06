@@ -5,7 +5,7 @@ const halesiImages = [
     id: "halesi1",
     src: "/assets/halesi/h1.jpg",
     alt: "Halesi Mahadev View 1",
-    nextPosition: "1.5 -1 -4",
+    nextPosition: "0 -1 -4",
     nextRotation: "-45 0 0",
     undoPosition: null,
     undoRotation: null,
@@ -16,7 +16,7 @@ const halesiImages = [
     alt: "Halesi Mahadev View 2",
     nextPosition: "-2.5 -1.8 -6",
     nextRotation: "-45 0 0",
-    undoPosition: "-2 -2.8 -6",
+    undoPosition: "-2.7 -2.8 -6",
     undoRotation: "-45 0 180",
   },
   {
@@ -25,7 +25,7 @@ const halesiImages = [
     alt: "Halesi Mahadev View 3",
     nextPosition: null,
     nextRotation: null,
-    undoPosition: "-5 -1.5 -4",
+    undoPosition: "-4 -1.5 -2",
     undoRotation: "-45 0 220",
   },
 ];

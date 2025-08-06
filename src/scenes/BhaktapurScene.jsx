@@ -25,7 +25,7 @@ const bhaktapurImages = [
     alt: "Bhaktapur View 3",
     nextPosition: null,
     nextRotation: null,
-    undoPosition: "-5.5 -2 -4",
+    undoPosition: "-4 -2 -4",
     undoRotation: "-45 0 220",
   },
 ];
