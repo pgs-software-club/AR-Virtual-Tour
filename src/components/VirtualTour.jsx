@@ -101,6 +101,7 @@ function VirtualTour() {
         guess: coords,
         distance,
         // message: coords ? null : "❌ No guess submitted. Score is 0.",
+        sceneName,
       },
     });
   };
