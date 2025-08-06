@@ -21,7 +21,6 @@ import MapGuess, { haversineDistance } from "../components/MapGuess";
 import Timer from "../components/Timer";
 import FullMapGuess from "../components/FullMapGuess";
 
-
 import "../styles/VirtualTour.css";
 import { FaHome, FaTrophy } from "react-icons/fa";
 
@@ -41,8 +40,6 @@ const sceneComponents = [
   { name: "basantpur", component: BasantpurScene },
   { name: "changunarayan", component: ChangunarayanScene },
   { name: "pokhara", component: PokharaScene }, 
-
-  
 ];
 
 const sceneCoordinates = {
@@ -52,15 +49,15 @@ const sceneCoordinates = {
   swoyambhu: { lat: 27.7149, lng: 85.2906 },
   lumbini: { lat: 27.469554, lng: 83.275788 },
   halesi: { lat: 27.1917, lng: 86.6228 },
- janakpur: { lat: 26.7286, lng: 85.9250 },
+  janakpur: { lat: 26.7286, lng: 85.925 },
   manakamana: { lat: 27.8943323, lng: 84.5693859 },
-  everest: { lat: 27.9881, lng: 86.9250 },
+  everest: { lat: 27.9881, lng: 86.925 },
   pashupatinath: { lat: 27.7104, lng: 85.3486 },
   pathibhara: { lat: 27.6058315, lng: 87.7677222 }, 
-  worldpeacepagoda: { lat: 28.200735 , lng: 83.944809 },
+  worldpeacepagoda: { lat: 28.200735, lng: 83.944809 },
   basantpur: { lat: 27.7042, lng: 85.3072 }, 
-  changunarayan: { lat: 27.7289 , lng: 85.4211  },
-  pokhara: { lat: 28.204 , lng: 83.963  }, 
+  changunarayan: { lat: 27.7289, lng: 85.4211 },
+  pokhara: { lat: 28.204, lng: 83.963 }, 
 };
 
 function VirtualTour() {
@@ -68,6 +65,8 @@ function VirtualTour() {
   const [userGuess, setUserGuess] = useState(null);
   const [timeUp, setTimeUp] = useState(false);
   const [showFullMap, setShowFullMap] = useState(false);
+  const [showHalfMap, setShowHalfMap] = useState(true);
+
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -77,7 +76,7 @@ function VirtualTour() {
 
   const handleTimeUp = () => {
     setTimeUp(true);
-    setShowFullMap(true); // Auto show full map on time up
+    setShowFullMap(true);
   };
 
   const handleFinalSubmit = (coords) => {
@@ -101,7 +100,6 @@ function VirtualTour() {
         actual,
         guess: coords,
         distance,
-        // message: coords ? null : "❌ No guess submitted. Score is 0.",
         sceneName,
       },
     });
@@ -128,57 +126,71 @@ function VirtualTour() {
         </button>
       </div>
 
-      {/* Countdown Timer */}
-      {!timeUp && <Timer totalTime={120} onComplete={handleTimeUp} />}
-
-      {/* Submit Guess Button */}
-      {!timeUp && userGuess && (
-        <div style={{ position: "absolute", bottom: 40, left: 330, zIndex: 1000 }}>
-          <button onClick={() => handleFinalSubmit(userGuess)}>
-            Submit Guess
-          </button>
-        </div>
-      )}
-
-      {/* Render VR Scene */}
-      <SelectedScene
-        onReturnHome={() => navigate("/")}
-        onUserGuess={(coords) => setUserGuess(coords)}
-      />
-
       {!timeUp && (
         <>
-          <div className="map-container">
-            <MapGuess
-              guess={userGuess}
-              onGuessSelected={(coords) => setUserGuess(coords)}
-            />
-          </div>
+          <SelectedScene
+            onReturnHome={() => navigate("/")}
+            onUserGuess={(coords) => setUserGuess(coords)}
+          />
 
-          {/* Small button to show full map */}
-          {/* <div
-            style={{
-              position: "absolute",
-              bottom: 230,
-              left: 20,
-              zIndex: 1001,
-            }}
-          >
-            <button
-              onClick={() => setShowFullMap(true)}
+          {showHalfMap ? (
+            <div
+              className="map-container"
               style={{
-                padding: "6px 12px",
-                fontSize: "14px",
-                borderRadius: "6px",
-                backgroundColor: "#007BFF",
+                position: 'absolute',
+                bottom: 0,
+                left: 0,
+                width: '100%',
+                height: '40vh', // you can adjust height here
+                zIndex: 999,
+                borderTop: '2px solid #ddd',
+                backgroundColor: '#fff',
+              }}
+            >
+              <MapGuess
+                guess={userGuess}
+                onGuessSelected={(coords) => setUserGuess(coords)}
+              />
+
+              <button
+                onClick={() => setShowHalfMap(false)}
+                style={{
+                  position: "absolute",
+                  top: 10,
+                  right: 10,
+                  zIndex: 1001,
+                  padding: "6px 12px",
+                  fontSize: "14px",
+                  borderRadius: "6px",
+                  backgroundColor: "#101457ff",
+                  color: "white",
+                  border: "none",
+                  cursor: "pointer",
+                }}
+              >
+                ✖ Minimize Map
+              </button>
+            </div>
+          ) : (
+            <button
+              onClick={() => setShowHalfMap(true)}
+              style={{
+                position: "absolute",
+                bottom: 100,
+                left: 125,
+                zIndex: 1001,
+                padding: "8px 16px",
+                fontSize: "16px",
+                borderRadius: "8px",
+                backgroundColor: "#101457ff",
                 color: "white",
                 border: "none",
                 cursor: "pointer",
               }}
             >
-              🔍 Open Full Map
+              Open Map
             </button>
-          </div> */}
+          )}
 
           {userGuess && (
             <div className="submit-button-container">
