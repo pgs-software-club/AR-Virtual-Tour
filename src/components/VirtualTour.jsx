@@ -9,9 +9,9 @@ import LumbiniScene from "../scenes/LumbiniScene";
 import HalesiMahadevScene from "../scenes/HalesiMahadevScene";
 import JanakpurScene from "../scenes/JanakpurScene";
 import ManakamanaScene from "../scenes/ManakamanaScene";
-import MountEverestScene from "../scenes/MountEverestScene";  
-import PashupatinathScene from "../scenes/PashupatinathScene"; 
-import PathibharaScene from "../scenes/PathibharaScene"; 
+import MountEverestScene from "../scenes/MountEverestScene";
+import PashupatinathScene from "../scenes/PashupatinathScene";
+import PathibharaScene from "../scenes/PathibharaScene";
 import WorldPeacePagodaScene from "../scenes/WorldPeacePagodaScene";
 import BasantpurScene from "../scenes/BasantpurScene";
 import ChangunarayanScene from "../scenes/ChangunarayanScene";
@@ -39,7 +39,7 @@ const sceneComponents = [
   { name: "worldpeacepagoda", component: WorldPeacePagodaScene },
   { name: "basantpur", component: BasantpurScene },
   { name: "changunarayan", component: ChangunarayanScene },
-  { name: "pokhara", component: PokharaScene }, 
+  { name: "pokhara", component: PokharaScene },
 ];
 
 const sceneCoordinates = {
@@ -53,11 +53,11 @@ const sceneCoordinates = {
   manakamana: { lat: 27.8943323, lng: 84.5693859 },
   everest: { lat: 27.9881, lng: 86.925 },
   pashupatinath: { lat: 27.7104, lng: 85.3486 },
-  pathibhara: { lat: 27.6058315, lng: 87.7677222 }, 
+  pathibhara: { lat: 27.6058315, lng: 87.7677222 },
   worldpeacepagoda: { lat: 28.200735, lng: 83.944809 },
-  basantpur: { lat: 27.7042, lng: 85.3072 }, 
+  basantpur: { lat: 27.7042, lng: 85.3072 },
   changunarayan: { lat: 27.7289, lng: 85.4211 },
-  pokhara: { lat: 28.204, lng: 83.963 }, 
+  pokhara: { lat: 28.204, lng: 83.963 },
 };
 
 function VirtualTour() {
@@ -134,19 +134,7 @@ function VirtualTour() {
           />
 
           {showHalfMap ? (
-            <div
-              className="map-container"
-              style={{
-                position: 'absolute',
-                bottom: 0,
-                left: 0,
-                width: '100%',
-                height: '40vh', // you can adjust height here
-                zIndex: 999,
-                borderTop: '2px solid #ddd',
-                backgroundColor: '#fff',
-              }}
-            >
+            <div className="map-container half-map">
               <MapGuess
                 guess={userGuess}
                 onGuessSelected={(coords) => setUserGuess(coords)}
