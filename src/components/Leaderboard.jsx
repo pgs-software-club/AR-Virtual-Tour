@@ -9,7 +9,7 @@ const getFlagEmoji = (code) => {
   if (!code) return "";
   return code
     .toUpperCase()
-    .replace(/./g, char => String.fromCodePoint(127397 + char.charCodeAt()));
+    .replace(/./g, (char) => String.fromCodePoint(127397 + char.charCodeAt()));
 };
 
 // Get name initials
@@ -28,7 +28,7 @@ function Leaderboard() {
   const navigate = useNavigate();
 
   const fetchLeaderboard = () => {
-    fetch("http://localhost:5000/api/leaderboard")
+    fetch("http://localhost:8002/api/leaderboard")
       .then((res) => res.json())
       .then((data) => setPlayers(data))
       .catch((err) => console.error("Error fetching leaderboard", err));
@@ -58,8 +58,16 @@ function Leaderboard() {
           return (
             <div
               key={player._id}
-              className={`leaderboard-card ${isCurrent ? "current-player" : ""} ${
-                index === 0 ? "gold" : index === 1 ? "silver" : index === 2 ? "bronze" : ""
+              className={`leaderboard-card ${
+                isCurrent ? "current-player" : ""
+              } ${
+                index === 0
+                  ? "gold"
+                  : index === 1
+                  ? "silver"
+                  : index === 2
+                  ? "bronze"
+                  : ""
               }`}
             >
               <div className="rank-circle">{index + 1}</div>

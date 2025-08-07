@@ -46,7 +46,7 @@ function ResultPage() {
 
     const saveScore = async () => {
       try {
-        const res = await fetch("http://localhost:5000/api/score", {
+        const res = await fetch("http://localhost:8002/api/score", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ name, score }),
@@ -55,7 +55,7 @@ function ResultPage() {
         const saveData = await res.json();
         console.log("✅ Backend updated:", saveData);
 
-        const response = await fetch("http://localhost:5000/api/leaderboard");
+        const response = await fetch("http://localhost:8002/api/leaderboard");
         const leaderboard = await response.json();
 
         leaderboard.sort((a, b) => b.score - a.score);

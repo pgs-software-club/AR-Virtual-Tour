@@ -1,0 +1,71 @@
+services:
+  database:
+    container_name: ar-database
+    image: mongo:latest
+    # ports:
+    #   - "27017:27017"
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=database
+      - MONGO_INITDB_ROOT_PASSWORD=database
+      - MONGO_INITDB_DATABASE=database
+    volumes:
+      - ar_mongo_data:/data/db
+    networks:
+      - ar_network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ar-backend
+    ports:
+      - "8002:8000"
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    working_dir: /app
+    env_file:
+      - ./backend/.env
+    environment:
+      - NODE_ENV=production
+      # - FRONTEND_URL=http://localhost:8080
+      # - MOGODB_URI=${MONGODB_URI}
+      # - JWT_SECRET=${JWT_SECRET}
+      # - JWT_REFRESH_SECRET=${JWT_REFRESH_SECRET}
+      # - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
+      # - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET}
+      # - FRONTEND_URL=frontend
+      # - CLOUDINARY_CLOUD_NAME=${CLOUDINARY_CLOUD_NAME}
+      # - CLOUDINARY_API_KEY=${CLOUDINARY_API_KEY}
+      # - CLOUDINARY_API_SECRET=${CLOUDINARY_API_SECRET}
+    depends_on:
+      - database
+    networks:
+      - ar_network
+
+  frontend:
+    container_name: ar-frontend
+    build:
+      context: .
+      dockerfile: Dockerfile
+    # env_file:
+    #   - .env
+    # environment:
+    # - VITE_API_URL=http://localhost:8000
+    ports:
+      - "8081:80"
+    # volumes:
+    #   - ./:/app
+    #   - /app/node_modules
+    restart: unless-stopped
+    depends_on:
+      - backend
+    networks:
+      - ar_network
+
+volumes:
+  ar_mongo_data:
+
+networks:
+  ar_network:
+    driver: bridge
